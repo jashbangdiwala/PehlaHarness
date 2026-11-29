@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Harness · tower</title>
+<style>
+  :root{--bg:#0a0e13;--panel:#10161e;--line:#1e2935;--text:#cfd8e3;--dim:#6b7b8c;
+        --green:#3ddc97;--amber:#ffb020;--red:#ff5c5c;--cyan:#4cc9f0;--violet:#b79cff;--blue:#7aa2ff}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+            font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  body{display:grid;grid-template-rows:auto 1fr 38%;height:100vh}
+  header{display:flex;gap:18px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  header b{color:#fff;letter-spacing:.08em}
+  .stat{color:var(--dim)} .stat span{color:var(--text)}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px;background:var(--red)}
+  .dot.ok{background:var(--green);box-shadow:0 0 8px var(--green)}
+  main{display:grid;grid-template-columns:300px 1fr 1.2fr;min-height:0}
+  footer{display:grid;grid-template-columns:1fr 1.3fr;min-height:0;border-top:1px solid var(--line)}
+  section{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}
+  section>h2{margin:0;padding:6px 10px;font-size:11px;letter-spacing:.12em;color:var(--dim);
+             border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;font-weight:normal}
+  section>h2 .grow{flex:1}
+  .body{overflow:auto;flex:1;padding:6px 10px}
+  .run{padding:6px 8px;border:1px solid transparent;border-radius:4px;cursor:pointer;margin-bottom:3px}
+  .run:hover{background:#151d27} .run.sel{border-color:var(--cyan);background:#121c26}
+  .t{color:var(--dim)} .run .txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+  .k-message{color:var(--green)} .k-reply{color:var(--blue)} .k-model_request{color:var(--cyan)}
+  .k-model_call{color:var(--violet)} .k-model_error,.k-error{color:var(--red)} .k-dropped{color:var(--amber)}
+  .k-tool_call,.k-tool_result{color:var(--amber)}
+  .row{display:grid;grid-template-columns:62px 58px 120px 1fr;gap:6px;padding:3px 4px;cursor:pointer;border-radius:3px}
+  .row:hover{background:#151d27} .row.cur{background:#17222e;outline:1px solid var(--cyan)}
+  .row.future{opacity:.25}
+  .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pend{color:var(--amber);animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:.4}}
+  button{background:#16202b;color:var(--text);border:1px solid var(--line);border-radius:3px;
+         font:inherit;padding:1px 8px;cursor:pointer} button:hover{border-color:var(--cyan)}
+  button.on{border-color:var(--green);color:var(--green)}
+  label{color:var(--dim);cursor:pointer}
+  .meter{margin:6px 0} .meter .lab{display:flex;justify-content:space-between;color:var(--dim)}
+  .meter .lab span{color:var(--text)}
+  .bar{height:8px;background:#0d131a;border:1px solid var(--line);border-radius:2px;display:flex;overflow:hidden}
+  .bar>i{display:block;height:100%}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0;color:var(--dim)}
+  .legend i{display:inline-block;width:9px;height:9px;margin-right:4px;vertical-align:-1px}
+  .msg{border-left:3px solid var(--line);margin:6px 0;padding:2px 8px}
+  .msg .hd{color:var(--dim);cursor:pointer}
+  pre{white-space:pre-wrap;word-break:break-word;margin:4px 0;color:#e6edf3}
+  .note{color:var(--dim);font-style:italic;padding:8px 0}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
+  .kv{background:#0d131a;border:1px solid var(--line);border-radius:3px;padding:4px 6px}
+  .kv div:first-child{color:var(--dim);font-size:10px} .kv div:last-child{color:#fff;font-size:13px}
+  table{border-collapse:collapse;width:100%}
+  td,th{border-bottom:1px solid var(--line);padding:3px 6px;text-align:left;vertical-align:top;
+        max-width:380px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  th{color:var(--dim);position:sticky;top:0;background:var(--bg)}
+  tr:hover td{background:#151d27;cursor:pointer}
+  .tabs{display:flex;gap:4px;flex-wrap:wrap}
+  .feed{display:grid;grid-template-columns:62px 44px 120px 44px 1fr;gap:6px;padding:2px 4px;cursor:pointer}
+  .feed:hover{background:#151d27} .feed.new{animation:flash 1.2s}
+  @keyframes flash{from{background:#1f3a2e}to{background:transparent}}
+  #modal{position:fixed;inset:6% 10%;background:var(--panel);border:1px solid var(--cyan);display:none;
+         flex-direction:column;z-index:9;box-shadow:0 0 0 100vmax rgba(0,0,0,.6)}
+  .hdr{color:var(--dim);margin-top:10px;letter-spacing:.08em}
+  .sess{color:var(--amber);border-top:1px dashed var(--amber);margin:10px 0 4px;padding:3px 8px 0;font-size:11px}
+  .warn{color:var(--red);border:1px solid var(--red);border-radius:3px;padding:4px 8px;margin:6px 0}
+</style>
+</head>
+<body>
+<header>
+  <b>HARNESS · TOWER</b>
+  <span class="stat"><i id="live" class="dot"></i><span id="liveTxt">connecting</span></span>
+  <span class="stat">model <span id="hModel">–</span></span>
+  <span class="stat">last event <span id="hAge">–</span></span>
+  <span class="stat">events <span id="hCount">0</span></span>
+  <span class="stat">calls <span id="hCalls">0</span></span>
+  <span class="stat">tokens <span id="hTok">0</span></span>
+  <span class="stat">cost today <span id="hToday">$0</span> · all <span id="hCost">$0</span></span>
+  <span class="stat">errors <span id="hErr">0</span></span>
+</header>
+<main>
+  <section>
+    <h2>RUNS <span class="grow"></span>
+      <label><input type="checkbox" id="follow" checked> follow live</label>
+      <label><input type="checkbox" id="orphans"> unattached</label></h2>
+    <div class="body" id="runs"></div>
+  </section>
+  <section>
+    <h2>TRACE <span class="grow"></span>
+      <button id="bFirst" title="first step">⏮</button><button id="bPrev" title="back (←)">◀</button>
+      <button id="bPlay">▶ replay</button>
+      <button id="bNext" title="forward (→)">▶|</button><button id="bLast" title="back to live">⏭ live</button>
+      <span id="stepTxt"></span></h2>
+    <div class="body" id="trace"></div>
+  </section>
+  <section style="border-right:0">
+    <h2>CONTEXT &amp; RESPONSE <span class="grow"></span><span id="callTxt"></span></h2>
+    <div class="body" id="ctx"></div>
+  </section>
+</main>
+<footer>
+  <section>
+    <h2>LIVE FEED <span class="grow"></span><label><input type="checkbox" id="pause"> pause</label></h2>
+    <div class="body" id="feed"></div>
+  </section>
+  <section style="border-right:0">
+    <h2>DATABASE <span class="grow"></span><span class="tabs" id="tabs"></span></h2>
+    <div class="body" id="db"></div>
+  </section>
+</footer>
+<div id="modal"><section style="height:100%;border:0"><h2><span id="mTitle"></span><span class="grow"></span>
+  <button id="mClose">close (esc)</button></h2><div class="body"><pre id="mBody"></pre></div></section></div>
+
+<script>
+// Read-only. Polls the local viewer server. Never calls a model, so it costs no tokens.
+const $ = s => document.querySelector(s);
+function h(tag, props, ...kids){
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})){
+    if (v == null) continue;
+    if (k === 'class') e.className = v; else if (k === 'style') e.style.cssText = v;
+    else if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()){
+    if (c == null || c === false) continue;
+    e.append(c instanceof Node ? c : String(c));   // text nodes only: logged content is never parsed as HTML
+  }
+  return e;
+}
+const S = {ev: [], by: new Map(), last: 0, status: null, tables: [], run: null,
+           cursor: null, play: null, ok: false, tab: null, seenFeed: 0};
+const PART = {start: ['#4cc9f0', 'start'], before: ['#7aa2ff', 'sent before'],
+              new: ['#3ddc97', 'new this call'], tools: ['#b79cff', 'tool defs']};
+
+const fmtT = ts => new Date(ts * 1000).toLocaleTimeString([], {hour12: false});
+const n = x => (x == null ? '–' : Number(x).toLocaleString());
+const usd = x => '$' + (x || 0).toFixed(x && x < 0.01 ? 5 : 4);
+const text = c => (typeof c === 'string' ? c : JSON.stringify(c, null, 2));
+const short = (s, k = 140) => { s = typeof s === 'string' ? s : JSON.stringify(s); return s.length > k ? s.slice(0, k) + '…' : s; };
+const ago = ts => Math.round(Date.now() / 1000 - ts);
+
+// ---------- polling ----------
+async function pollEvents(){
+  try {
+    let got;
+    do {
+      got = await (await fetch('/api/events?after=' + S.last)).json();
+      for (const e of got){ S.ev.push(e); S.by.set(e.id, e); S.last = e.id; }
+      if (got.length && $('#follow').checked){
+        const newest = rootOf(S.ev[S.ev.length - 1]);
+        if (newest.kind === 'message'){ S.run = newest.id; S.cursor = null; }
+      }
+    } while (got.length >= 2000);
+    S.ok = true;
+  } catch (e){ S.ok = false; }
+  render();
+  setTimeout(pollEvents, 1000);
+}
+async function pollTables(){
+  try { S.tables = await (await fetch('/api/tables')).json(); renderDb(); } catch (e){}
+  setTimeout(pollTables, 3000);
+}
+async function pollStatus(){
+  try { S.status = await (await fetch('/api/status')).json(); } catch (e){}
+  setTimeout(pollStatus, 10000);
+}
+
+// ---------- shaping ----------
+function rootOf(e){
+  let x = e, guard = 0;
+  while (x.parent_id != null && S.by.has(x.parent_id) && guard++ < 50) x = S.by.get(x.parent_id);
+  return x;
+}
+function depthOf(e){
+  let d = 0, x = e;
+  while (x.parent_id != null && S.by.has(x.parent_id) && d < 20){ x = S.by.get(x.parent_id); d++; }
+  return d;
+}
+function runs(){
+  const m = new Map();
+  for (const e of S.ev){
+    const r = rootOf(e);
+    if (!m.has(r.id)) m.set(r.id, {root: r, events: []});
+    m.get(r.id).events.push(e);
+  }
+  const all = [...m.values()].sort((a, b) => b.root.id - a.root.id);
+  return $('#orphans').checked ? all
+    : all.filter(r => r.root.kind === 'message' || r.root.kind === 'session_start');
+}
+// Pair each model_request with its model_call or model_error. Calls logged before
+// the gateway recorded requests have no request: they show as {req: null}.
+function callsOf(evs){
+  const out = [], byReq = new Map();
+  for (const e of evs){
+    if (e.kind === 'model_request'){ const c = {req: e, res: null}; byReq.set(e.id, c); out.push(c); }
+    else if (e.kind === 'model_call' || e.kind === 'model_error'){
+      const rid = e.payload.request_id;
+      if (rid != null && byReq.has(rid)) byReq.get(rid).res = e; else out.push({req: null, res: e});
+    }
+  }
+  return out;
+}
+function summary(run){
+  let tok = 0, cost = 0, err = false, pending = false;
+  const calls = callsOf(run.events);
+  for (const c of calls){
+    if (!c.res) pending = true;
+    else if (c.res.kind === 'model_error') err = true;
+    else { const u = c.res.payload.usage || {}; tok += u.total_tokens || 0; cost += u.cost || 0; }
+  }
+  if (run.events.some(e => e.kind === 'error' || e.kind === 'dropped')) err = true;
+  return {tok, cost, err, pending, calls: calls.length};
+}
+// The session a run belongs to: the newest session_start in its domain before its root.
+function sessionOf(root){
+  let s = null;
+  for (const e of S.ev){
+    if (e.id >= root.id) break;
+    if (e.kind === 'session_start' && e.domain === root.domain) s = e;
+  }
+  return s;
+}
+// The newest request before this one, in the same session, that got a model_call back.
+function prevAnswered(req){
+  const root = rootOf(req), sess = root.kind === 'message' ? sessionOf(root) : null;
+  if (!sess) return null;
+  const answered = new Set(S.ev.filter(e => e.kind === 'model_call').map(e => e.payload.request_id));
+  let prev = null;
+  for (const e of S.ev){
+    if (e.id >= req.id) break;
+    if (e.kind !== 'model_request' || e.id <= sess.id || !answered.has(e.id)) continue;
+    const r = rootOf(e);
+    if (r.kind === 'message' && r.domain === root.domain && r.id > sess.id) prev = e;
+  }
+  return prev;
+}
+// Mark each message of a request against the previous answered request in its session.
+// changed: that request is not an exact beginning of this one, so its cache cannot be reused.
+function marks(req){
+  const msgs = req.payload.messages || [], prev = prevAnswered(req);
+  const pm = prev ? (prev.payload.messages || []) : [];
+  let same = 0;
+  while (same < pm.length && same < msgs.length &&
+         JSON.stringify(pm[same]) === JSON.stringify(msgs[same])) same++;
+  return {prev, changed: !!prev && same < pm.length,
+          of: i => (i === 0 && msgs[0].role === 'system') ? 'start' : i < same ? 'before' : 'new'};
+}
+// What went into one call, part by part. The total is exact when the provider
+// reported prompt_tokens; the split between parts is by character share.
+function parts(req, usage){
+  const body = req.payload, msgs = body.messages || [], items = [], mk = marks(req);
+  msgs.forEach((m, i) => {
+    const kind = mk.of(i);
+    const chars = text(m.content ?? '').length + (m.tool_calls ? JSON.stringify(m.tool_calls).length : 0);
+    items.push({kind, role: m.role, content: m.content ?? '', msg: m, chars});
+  });
+  if (body.tools) items.push({kind: 'tools', role: 'tools', content: body.tools, chars: JSON.stringify(body.tools).length});
+  const chars = items.reduce((a, b) => a + b.chars, 0) || 1;
+  const exact = usage && usage.prompt_tokens;
+  for (const it of items) it.tok = exact ? Math.round(exact * it.chars / chars) : Math.round(it.chars / 4);
+  return {items, total: exact || items.reduce((a, b) => a + b.tok, 0), exact: !!exact, marks: mk};
+}
+
+// ---------- render ----------
+function render(){ renderHeader(); renderRuns(); renderTrace(); renderCtx(); renderFeed(); }
+
+function renderHeader(){
+  $('#live').className = 'dot' + (S.ok ? ' ok' : '');
+  $('#liveTxt').textContent = S.ok ? 'live' : 'viewer server not reachable';
+  if (S.status) $('#hModel').textContent = S.status.model;
+  const lastEv = S.ev[S.ev.length - 1];
+  $('#hAge').textContent = lastEv ? ago(lastEv.ts) + 's ago' : '–';
+  $('#hCount').textContent = n(S.ev.length);
+  const midnight = new Date(); midnight.setHours(0, 0, 0, 0);
+  let calls = 0, tok = 0, cost = 0, today = 0, errs = 0;
+  for (const e of S.ev){
+    if (e.kind === 'model_call'){
+      const u = e.payload.usage || {};
+      calls++; tok += u.total_tokens || 0; cost += u.cost || 0;
+      if (e.ts * 1000 >= midnight.getTime()) today += u.cost || 0;
+    }
+    if (e.kind === 'error' || e.kind === 'model_error') errs++;
+  }
+  $('#hCalls').textContent = n(calls); $('#hTok').textContent = n(tok);
+  $('#hCost').textContent = usd(cost); $('#hToday').textContent = usd(today); $('#hErr').textContent = n(errs);
+}
+
+function renderRuns(){
+  const box = $('#runs'), list = runs(), top = box.scrollTop;
+  if (!list.length){ box.replaceChildren(h('div', {class: 'note'}, 'No runs yet. Send the bot a message.')); return; }
+  box.replaceChildren(...list.slice(0, 300).map(r => {
+    const p = r.root.payload;
+    if (r.root.kind === 'session_start')
+      return h('div', {class: 'sess', title: p.text}, `── session · ${fmtT(r.root.ts)} · ${p.reason} · #${r.root.id}`);
+    const s = summary(r);
+    const label = r.root.kind === 'message' ? p.text : r.root.kind + ': ' + short(p.err || p.reason || p, 80);
+    const state = s.pending ? h('span', {class: 'pend'}, '● in flight')
+      : s.err ? h('span', {class: 'k-error'}, '● error') : h('span', {class: 'k-message'}, '●');
+    return h('div', {class: 'run' + (r.root.id === S.run ? ' sel' : ''),
+                     onclick: () => { S.run = r.root.id; S.cursor = null; $('#follow').checked = false; stopPlay(); render(); }},
+      h('div', {class: 'txt'}, label),
+      h('div', {class: 't'}, fmtT(r.root.ts), ' · #', r.root.id, ' · ', s.calls, s.calls === 1 ? ' call' : ' calls',
+        ' · ', n(s.tok), ' tok · ', usd(s.cost), ' ', state));
+  }));
+  box.scrollTop = top;
+}
+
+function currentRun(){ return S.run == null ? null : runs().find(r => r.root.id === S.run) || null; }
+function cursorIdx(run){ return S.cursor == null ? run.events.length - 1 : Math.min(S.cursor, run.events.length - 1); }
+
+function rowSummary(e, run){
+  const p = e.payload;
+  switch (e.kind){
+    case 'message': case 'reply': return short(p.text, 200);
+    case 'model_request': {
+      const c = callsOf(run.events).find(c => c.req === e);
+      const pr = parts(e, c.res && c.res.payload.usage);
+      const count = (p.messages || []).length + ' messages';
+      if (!c.res) return h('span', {class: 'pend'}, `${count} · ~${n(pr.total)} tok · waiting ${ago(e.ts)}s`);
+      return `${count} · ${pr.exact ? '' : '~'}${n(pr.total)} tok in`;
+    }
+    case 'model_call': {
+      const u = p.usage || {}, tc = p.message && p.message.tool_calls;
+      return `${n(u.prompt_tokens)} → ${n(u.completion_tokens)} tok · ${p.secs}s · ${usd(u.cost)}` +
+        (p.finish_reason ? ' · ' + p.finish_reason : '') + (tc ? ` · ${tc.length} tool call(s)` : '');
+    }
+    case 'model_error': return `${p.secs}s · ${short(p.err, 160)}`;
+    default: return short(p, 200);
+  }
+}
+
+function renderTrace(){
+  const box = $('#trace'), run = currentRun();
+  if (!run){ box.replaceChildren(h('div', {class: 'note'}, 'Pick a run on the left. Double-click any row for its raw event.')); $('#stepTxt').textContent = ''; return; }
+  const cur = cursorIdx(run), t0 = run.root.ts;
+  $('#stepTxt').textContent = `step ${cur + 1}/${run.events.length}` + (S.cursor == null ? ' · live' : ' · replay');
+  box.replaceChildren(...run.events.map((e, i) => h('div', {
+      class: 'row' + (i === cur ? ' cur' : '') + (i > cur ? ' future' : ''),
+      onclick: () => { stopPlay(); S.cursor = i; render(); },
+      ondblclick: () => openModal(e)},
+    h('span', {class: 't'}, fmtT(e.ts)),
+    h('span', {class: 't'}, '+' + (e.ts - t0).toFixed(2) + 's'),
+    h('span', {class: 'k-' + e.kind, style: `padding-left:${depthOf(e) * 10}px`}, e.kind),
+    h('span', {class: 's'}, rowSummary(e, run)))));
+}
+
+function meter(label, val, max, color, note){
+  const pct = max ? Math.min(100, 100 * (val || 0) / max) : 0;
+  return h('div', {class: 'meter'},
+    h('div', {class: 'lab'}, label, h('span', null, `${n(val)} / ${n(max)}  (${pct.toFixed(pct < 1 ? 3 : 1)}%)${note ? '  ' + note : ''}`)),
+    h('div', {class: 'bar'}, h('i', {style: `width:${Math.max(pct, val ? 0.4 : 0)}%;background:${color}`})));
+}
+const kv = (k, v) => h('div', {class: 'kv'}, h('div', null, k), h('div', null, v));
+
+// Shows the latest call at or before the replay cursor.
+function renderCtx(){
+  const box = $('#ctx'), run = currentRun();
+  $('#callTxt').textContent = '';
+  if (!run){ box.replaceChildren(); return; }
+  const visible = run.events.slice(0, cursorIdx(run) + 1);
+  const calls = callsOf(visible);
+  if (!calls.length){ box.replaceChildren(h('div', {class: 'note'}, 'No model call yet at this step.')); return; }
+  const call = calls[calls.length - 1], res = call.res, st = S.status || {};
+  $('#callTxt').textContent = `call ${calls.length} of ${callsOf(run.events).length}`;
+  const usage = res && res.kind === 'model_call' ? (res.payload.usage || {}) : null;
+  const out = [];
+
+  if (call.req){
+    const pr = parts(call.req, usage);
+    out.push(meter('CONTEXT  prompt tokens / window', pr.total, st.context_window, '#4cc9f0', pr.exact ? '' : '(estimate)'));
+    if (usage){
+      const d = usage.completion_tokens_details || {}, pd = usage.prompt_tokens_details || {};
+      out.push(meter('CACHED  cached tokens / prompt tokens', pd.cached_tokens, usage.prompt_tokens, '#3ddc97',
+        pd.cached_tokens == null ? '(not reported)' : ''));
+      out.push(meter('REPLY  completion tokens / max_tokens', usage.completion_tokens, st.max_tokens, '#b79cff'));
+      out.push(h('div', {class: 'grid4'}, kv('reasoning tok', n(d.reasoning_tokens)), kv('cached tok', n(pd.cached_tokens)),
+        kv('cost', usd(usage.cost)), kv('seconds', res.payload.secs)));
+    }
+    const byKind = {};
+    for (const it of pr.items) byKind[it.kind] = (byKind[it.kind] || 0) + it.tok;
+    const sum = Object.values(byKind).reduce((a, b) => a + b, 0) || 1;
+    const mk = pr.marks;
+    if (mk.changed) out.push(h('div', {class: 'warn'},
+      `START CHANGED · request #${mk.prev.id}, the previous answered one in this session, is not an exact beginning of this one`));
+    out.push(h('div', {class: 'note', style: 'padding:2px 0'}, mk.prev
+      ? `compared with request #${mk.prev.id}` : 'first answered request of this session'));
+    out.push(h('div', {class: 'hdr'}, `WHAT IS IN THE CONTEXT · total ${pr.exact ? 'exact' : 'estimated'}, split by character share`));
+    out.push(h('div', {class: 'bar', style: 'height:14px'}, ...Object.entries(byKind).map(([k, v]) =>
+      h('i', {style: `width:${100 * v / sum}%;background:${PART[k][0]}`, title: `${PART[k][1]} ~${v} tok`}))));
+    out.push(h('div', {class: 'legend'}, ...Object.entries(byKind).map(([k, v]) =>
+      h('span', null, h('i', {style: `background:${PART[k][0]}`}), `${PART[k][1]} ~${n(v)}`))));
+    out.push(h('div', {class: 'hdr'}, `MESSAGES SENT (${pr.items.length}) · ${call.req.payload.model} · max_tokens ${call.req.payload.max_tokens}`));
+    for (const it of pr.items){
+      const pre = h('pre', {style: 'display:none'}, text(it.content), it.msg && it.msg.tool_calls ? '\n' + text(it.msg.tool_calls) : '');
+      out.push(h('div', {class: 'msg', style: `border-color:${PART[it.kind][0]}`},
+        h('div', {class: 'hd', onclick: () => { pre.style.display = pre.style.display === 'none' ? 'block' : 'none'; }},
+          `▸ ${it.role} · ${PART[it.kind][1]} · ~${n(it.tok)} tok · `, short(text(it.content), 90)), pre));
+    }
+  } else {
+    out.push(h('div', {class: 'note'}, 'Context not recorded: this call was made before the gateway logged requests.'));
+    if (usage) out.push(meter('CONTEXT  prompt tokens / window', usage.prompt_tokens, st.context_window, '#4cc9f0'),
+                        meter('REPLY  completion tokens / max_tokens', usage.completion_tokens, st.max_tokens, '#b79cff'));
+  }
+
+  out.push(h('div', {class: 'hdr', style: 'margin-top:16px'}, 'RESPONSE'));
+  if (!res) out.push(h('div', {class: 'pend'}, `waiting for the model… ${ago(call.req.ts)}s`));
+  else if (res.kind === 'model_error') out.push(h('pre', {class: 'k-error'}, res.payload.err));
+  else {
+    const m = res.payload.message;
+    out.push(h('div', {class: 'grid4'}, kv('finish', res.payload.finish_reason || '–'), kv('provider', res.payload.provider || '–'),
+      kv('prompt tok', n(usage.prompt_tokens)), kv('completion tok', n(usage.completion_tokens))));
+    if (!m) out.push(h('div', {class: 'note'}, 'Raw reply not recorded for this older call. The text is in its reply event.'));
+    else {
+      const reasoning = m.reasoning || m.reasoning_content;
+      if (reasoning) out.push(h('div', {class: 'hdr'}, 'REASONING (billed as output)'), h('pre', {style: 'color:#9fb0c3'}, text(reasoning)));
+      if (m.tool_calls) out.push(h('div', {class: 'hdr k-tool_call'}, 'TOOL CALLS'), h('pre', {class: 'k-tool_call'}, text(m.tool_calls)));
+      if (m.content) out.push(h('div', {class: 'hdr'}, 'CONTENT'), h('pre', null, text(m.content)));
+    }
+    out.push(h('div', {class: 'hdr'}, 'USAGE (raw)'), h('pre', {style: 'color:#9fb0c3'}, text(usage)));
+  }
+  const top = box.scrollTop; box.replaceChildren(...out); box.scrollTop = top;
+}
+
+function renderFeed(){
+  if ($('#pause').checked) return;
+  const box = $('#feed'), seen = S.seenFeed;
+  box.replaceChildren(...S.ev.slice(-300).reverse().map(e =>
+    h('div', {class: 'feed' + (seen && e.id > seen ? ' new' : ''), onclick: () => openModal(e)},
+      h('span', {class: 't'}, fmtT(e.ts)), h('span', {class: 't'}, '#' + e.id),
+      h('span', {class: 'k-' + e.kind}, e.kind), h('span', {class: 't'}, e.domain),
+      h('span', {class: 's'}, short(e.payload, 220)))));
+  S.seenFeed = S.last;
+}
+
+function renderDb(){
+  const tabs = $('#tabs'), box = $('#db');
+  if (!S.tab && S.tables.length) S.tab = S.tables[0].name;
+  tabs.replaceChildren(...S.tables.map(t => h('button', {class: t.name === S.tab ? 'on' : '',
+    onclick: () => { S.tab = t.name; renderDb(); }}, `${t.name} (${n(t.count)})`)));
+  const t = S.tables.find(t => t.name === S.tab);
+  if (!t){ box.replaceChildren(h('div', {class: 'note'}, 'No tables.')); return; }
+  const top = box.scrollTop;
+  box.replaceChildren(h('div', {class: 'note', style: 'padding:2px 0'}, `newest ${t.rows.length} of ${n(t.count)} rows · click a row for all of it`),
+    h('table', null, h('tr', null, ...t.columns.map(c => h('th', null, c))),
+      ...t.rows.map(r => h('tr', {onclick: () => openModal({kind: t.name, payload: Object.fromEntries(t.columns.map((c, i) => [c, r[i]]))})},
+        ...r.map(v => h('td', {title: String(v)}, v == null ? '∅' : short(String(v), 120)))))));
+  box.scrollTop = top;
+}
+
+function openModal(e){
+  $('#mTitle').textContent = `${e.kind}${e.id ? ' #' + e.id : ''}${e.parent_id ? ' ← parent #' + e.parent_id : ''}`;
+  $('#mBody').textContent = JSON.stringify(e, null, 2);
+  $('#modal').style.display = 'flex';
+}
+
+// ---------- replay: steps through recorded events only, no model calls ----------
+function stopPlay(){ clearInterval(S.play); S.play = null; $('#bPlay').classList.remove('on'); $('#bPlay').textContent = '▶ replay'; }
+function step(d){
+  const run = currentRun(); if (!run) return;
+  $('#follow').checked = false;
+  S.cursor = Math.max(0, Math.min(run.events.length - 1, cursorIdx(run) + d)); render();
+}
+$('#bFirst').onclick = () => { stopPlay(); $('#follow').checked = false; S.cursor = 0; render(); };
+$('#bPrev').onclick = () => { stopPlay(); step(-1); };
+$('#bNext').onclick = () => { stopPlay(); step(1); };
+$('#bLast').onclick = () => { stopPlay(); S.cursor = null; render(); };
+$('#bPlay').onclick = () => {
+  if (S.play){ stopPlay(); return; }
+  if (!currentRun()) return;
+  $('#follow').checked = false; S.cursor = 0; render();
+  $('#bPlay').classList.add('on'); $('#bPlay').textContent = '■ stop';
+  S.play = setInterval(() => {
+    const r = currentRun();
+    if (!r || cursorIdx(r) >= r.events.length - 1){ stopPlay(); return; }
+    step(1);
+  }, 900);
+};
+$('#mClose').onclick = () => { $('#modal').style.display = 'none'; };
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') $('#modal').style.display = 'none';
+  if (e.key === 'ArrowLeft'){ stopPlay(); step(-1); }
+  if (e.key === 'ArrowRight'){ stopPlay(); step(1); }
+});
+$('#orphans').onchange = render;
+
+pollStatus(); pollTables(); pollEvents();
+</script>
+</body>
+</html>

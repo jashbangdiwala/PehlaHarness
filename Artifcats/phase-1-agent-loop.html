@@ -353,7 +353,7 @@ code {
 }
 
 /* step track: nine dots in three groups */
-.track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin: 1rem 0 1.25rem; }
+.track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin: 1rem 0 1.25rem; }
 .track .grp { border: 1px solid var(--line); border-radius: 12px; padding: 0.6rem 0.7rem 0.7rem; background: var(--surface); min-width: 0; }
 .track .grp > span { display: block; font: 500 0.7rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
 .track .dots { display: flex; gap: 0.4rem; }
@@ -659,7 +659,7 @@ dl.terms dd { font-size: 0.95rem; color: var(--muted); }
 <p>The model never runs anything. It only writes a request, and your code decides whether to carry it out. The whole of Phase 4 (security) rests on that fact.</p>
 <h3>Play one message through the loop</h3>
 <p>This is the exit-test message. Press Next and watch two things: which part of the loop is active, and what the model is sent.</p>
-<figure class="fig"><div class="in"><div class="player" id="player"><div class="controls"><button class="btn" id="lp-back" type="button">Back</button><button class="btn primary" id="lp-next" type="button">Next</button><button class="btn" id="lp-reset" type="button">Reset</button><span class="count" id="lp-count">step 0 of 6</span></div><p class="cap" id="lp-cap" aria-live="polite">Press Next to follow the exit-test message through the loop. The harness has built the list of messages below and is about to make the first model call.</p></div><div class="dgwrap"><svg class="dg" viewBox="0 0 680 292" role="img" aria-label="The agent loop. Your message goes to the model. If the model asked for a tool, the harness checks policy, runs it, adds the result to the messages and calls the model again. If the model answered in text, that text is the reply."><g id="lp-msg"><rect x="20" y="118" width="116" height="54" rx="10" class="b "/><text x="78.0" y="149.5" class="t" text-anchor="middle">Your message</text></g><g id="lp-model"><rect x="196" y="118" width="124" height="54" rx="10" class="b model"/><text x="258.0" y="142.0" class="t" text-anchor="middle">Model</text><text x="258.0" y="157.0" class="ts" text-anchor="middle">reads the messages</text></g><g id="lp-ask"><polygon points="366,145 428,103 490,145 428,187" class="b code"/><text x="428" y="142" class="t" text-anchor="middle">Asked for</text><text x="428" y="157" class="t" text-anchor="middle">a tool?</text></g><g id="lp-tool"><rect x="540" y="118" width="124" height="54" rx="10" class="b tool"/><text x="602.0" y="142.0" class="t" text-anchor="middle">Run the tool</text><text x="602.0" y="157.0" class="ts" text-anchor="middle">after a policy check</text></g><g id="lp-reply"><rect x="366" y="238" width="124" height="44" rx="10" class="b "/><text x="428.0" y="264.5" class="t" text-anchor="middle">Reply to you</text></g><path d="M136,145 L193,145" class="ln" marker-end="url(#ah)"/><path d="M320,145 L363,145" class="ln model" marker-end="url(#ah-model)"/><path d="M490,145 L537,145" class="ln code" marker-end="url(#ah-code)"/><text x="513" y="137" class="tl code" text-anchor="middle">yes</text><path d="M428,187 L428,235" class="ln code" marker-end="url(#ah-code)"/><text x="438" y="216" class="tl code" text-anchor="start">no, it answered in text</text><path d="M602,118 L602,54 L258,54 L258,115" class="ln tool" marker-end="url(#ah-tool)"/><text x="430" y="46" class="tl tool" text-anchor="middle">the result is added to the messages</text><text x="430" y="76" class="ts" text-anchor="middle">at most six times round</text></svg></div><p class="msgs-h" style="margin-top:0.9rem"><span>What the model is sent</span><span id="lp-calls">model calls: 0 of 6 allowed</span></p><ol class="msgs" id="lp-msgs"><li class="pinned"><span class="r">attached</span><span>The four tool descriptions, sent with every call</span></li><li><span class="r">system</span><span>The EA's instructions, plus your goal categories: <code>ai-learning</code></span></li><li><span class="r">history</span><span>Your last ten turns</span></li><li class="user"><span class="r">user</span><span>had dal and rice for lunch, did 2h of AI study, how am I doing on my AI learning goal?</span></li></ol><figcaption><b>Step through it.</b> Watch the list grow. The model has no memory, so every call gets the whole list again, including its own earlier tool requests and their results.</figcaption></div></figure>
+<figure class="fig"><div class="in"><div class="player" id="player"><div class="controls"><button class="btn" id="lp-back" type="button">Back</button><button class="btn primary" id="lp-next" type="button">Next</button><button class="btn" id="lp-reset" type="button">Reset</button><span class="count" id="lp-count">step 0 of 6</span></div><p class="cap" id="lp-cap" aria-live="polite">Press Next to follow the exit-test message through the loop. The harness has built the list of messages below and is about to make the first model call.</p></div><div class="dgwrap"><svg class="dg" viewBox="0 0 680 292" role="img" aria-label="The agent loop. Your message goes to the model. If the model asked for a tool, the harness checks policy, runs it, adds the result to the messages and calls the model again. If the model answered in text, that text is the reply."><g id="lp-msg"><rect x="20" y="118" width="116" height="54" rx="10" class="b "/><text x="78.0" y="149.5" class="t" text-anchor="middle">Your message</text></g><g id="lp-model"><rect x="196" y="118" width="124" height="54" rx="10" class="b model"/><text x="258.0" y="142.0" class="t" text-anchor="middle">Model</text><text x="258.0" y="157.0" class="ts" text-anchor="middle">reads the messages</text></g><g id="lp-ask"><polygon points="366,145 428,103 490,145 428,187" class="b code"/><text x="428" y="142" class="t" text-anchor="middle">Asked for</text><text x="428" y="157" class="t" text-anchor="middle">a tool?</text></g><g id="lp-tool"><rect x="540" y="118" width="124" height="54" rx="10" class="b tool"/><text x="602.0" y="142.0" class="t" text-anchor="middle">Run the tool</text><text x="602.0" y="157.0" class="ts" text-anchor="middle">after a policy check</text></g><g id="lp-reply"><rect x="366" y="238" width="124" height="44" rx="10" class="b "/><text x="428.0" y="264.5" class="t" text-anchor="middle">Reply to you</text></g><path d="M136,145 L193,145" class="ln" marker-end="url(#ah)"/><path d="M320,145 L363,145" class="ln model" marker-end="url(#ah-model)"/><path d="M490,145 L537,145" class="ln code" marker-end="url(#ah-code)"/><text x="513" y="137" class="tl code" text-anchor="middle">yes</text><path d="M428,187 L428,235" class="ln code" marker-end="url(#ah-code)"/><text x="438" y="216" class="tl code" text-anchor="start">no, it answered in text</text><path d="M602,118 L602,54 L258,54 L258,115" class="ln tool" marker-end="url(#ah-tool)"/><text x="430" y="46" class="tl tool" text-anchor="middle">the result is added to the messages</text><text x="430" y="76" class="ts" text-anchor="middle">at most six times round</text></svg></div><p class="msgs-h" style="margin-top:0.9rem"><span>What the model is sent</span><span id="lp-calls">model calls: 0 of 6 allowed</span></p><ol class="msgs" id="lp-msgs"><li class="pinned"><span class="r">attached</span><span>The four tool descriptions, sent with every call</span></li><li><span class="r">system</span><span>The start text, written once when the session began: the EA's instructions and your goal categories, <code>ai-learning</code></span></li><li><span class="r">history</span><span>Everything sent earlier in this session</span></li><li class="user"><span class="r">user</span><span>had dal and rice for lunch, did 2h of AI study, how am I doing on my AI learning goal?</span></li></ol><figcaption><b>Step through it.</b> Watch the list grow. The model has no memory, so every call gets the whole list again, including its own earlier tool requests and their results.</figcaption></div></figure>
 
 <h3>What a tool call looks like</h3>
 <p>Three small pieces of JSON go back and forth. They are simplified here. You will see the real ones in step 3.</p>
@@ -717,20 +717,22 @@ caffeinate -s python main.py</pre>
 </div>
 <p>If a check fails, stay in the same session and tell Claude Code what you saw. Do not start the next step on top of a failing one.</p>
 
-<h2>The nine steps</h2>
-<div class="track" aria-label="The nine steps in three groups"><div class="grp"><span>Get the ground ready</span><div class="dots"><a href="#s0" data-step="s0"><b>0</b><i>Commit</i></a><a href="#s1" data-step="s1"><b>1</b><i>Files</i></a><a href="#s2" data-step="s2"><b>2</b><i>History</i></a></div></div><div class="grp core"><span>The agent appears</span><div class="dots"><a href="#s3" data-step="s3"><b>3</b><i>Tools</i></a><a href="#s4" data-step="s4"><b>4</b><i>Loop</i></a><a href="#s5" data-step="s5"><b>5</b><i>EA tools</i></a></div></div><div class="grp"><span>Safe, readable, done</span><div class="dots"><a href="#s6" data-step="s6"><b>6</b><i>Policy</i></a><a href="#s7" data-step="s7"><b>7</b><i>Trace</i></a><a href="#s8" data-step="s8"><b>8</b><i>Ship</i></a></div></div></div>
+<h2>The eleven steps</h2>
+<div class="track" aria-label="The eleven steps in four groups"><div class="grp"><span>Get the ground ready</span><div class="dots"><a href="#s0" data-step="s0"><b>0</b><i>Commit</i></a><a href="#s1" data-step="s1"><b>1</b><i>Files</i></a><a href="#s2" data-step="s2"><b>2</b><i>Sessions</i></a></div></div><div class="grp core"><span>The agent appears</span><div class="dots"><a href="#s3" data-step="s3"><b>3</b><i>Tools</i></a><a href="#s4" data-step="s4"><b>4</b><i>Loop</i></a><a href="#s5" data-step="s5"><b>5</b><i>EA tools</i></a></div></div><div class="grp"><span>Safe and readable</span><div class="dots"><a href="#s6" data-step="s6"><b>6</b><i>Policy</i></a><a href="#s7" data-step="s7"><b>7</b><i>Trace</i></a></div></div><div class="grp"><span>Rounded out, done</span><div class="dots"><a href="#s8" data-step="s8"><b>8</b><i>Ask</i></a><a href="#s9" data-step="s9"><b>9</b><i>Compact</i></a><a href="#s10" data-step="s10"><b>10</b><i>Ship</i></a></div></div></div>
 <ol class="steplist">
   <li data-step="s0"><span class="n">0</span><a href="#s0">Safety net</a><span class="d">Commit what you have and write the project rules.</span></li>
   <li data-step="s1"><span class="n">1</span><a href="#s1">Restructure</a><span class="d">Move each file to its home. Nothing changes for you as the user.</span></li>
-  <li data-step="s2"><span class="n">2</span><a href="#s2">History</a><span class="d">The bot remembers the last few messages.</span></li>
+  <li data-step="s2"><span class="n">2</span><a href="#s2">Sessions</a><span class="d">The bot remembers one conversation at a time, in a shape the provider can reuse.</span></li>
   <li data-step="s3"><span class="n">3</span><a href="#s3">Tool contract</a><span class="d">Define what a tool is. Teach the gateway to offer tools to the model.</span></li>
   <li data-step="s4"><span class="n">4</span><a href="#s4">Loop</a><span class="d">The agent loop itself.</span></li>
   <li data-step="s5"><span class="n">5</span><a href="#s5">EA tools</a><span class="d">Food, time and goals.</span></li>
   <li data-step="s6"><span class="n">6</span><a href="#s6">Policy</a><span class="d">One check before any tool runs.</span></li>
   <li data-step="s7"><span class="n">7</span><a href="#s7">Trace</a><span class="d">One command prints a whole run.</span></li>
-  <li data-step="s8"><span class="n">8</span><a href="#s8">Ship</a><span class="d">Exit test, write-up, tag.</span></li>
+  <li data-step="s8"><span class="n">8</span><a href="#s8">Ask the user</a><span class="d">A tool for asking you instead of guessing.</span></li>
+  <li data-step="s9"><span class="n">9</span><a href="#s9">Compaction</a><span class="d">See what fills the context, and shrink a session that runs long.</span></li>
+  <li data-step="s10"><span class="n">10</span><a href="#s10">Ship</a><span class="d">Exit test, write-up, tag.</span></li>
 </ol>
-<p>Steps 0 to 2 get the ground ready. The agent appears in steps 3 to 5. Steps 6 to 8 make it safe, readable and finished.</p>
+<p>Steps 0 to 2 get the ground ready. The agent appears in steps 3 to 5. Steps 6 and 7 make it safe and readable. Steps 8 to 10 round it out and finish it.</p>
 
 <!-- ============ STEP 0 ============ -->
 <section class="step" id="s0">
@@ -855,46 +857,107 @@ caffeinate -s python -m channels.telegram</pre>
   <p>Send "hi" and get a reply. Then, in a second Terminal tab:</p>
   <div class="codebox">
     <header>Terminal</header>
-    <pre>sqlite3 ea.db "select id, kind, domain from events order by id desc limit 3"</pre>
+    <pre>sqlite3 Database/ea.db "select id, kind, domain from events order by id desc limit 3"</pre>
   </div>
   <p>The newest <code>message</code> and <code>reply</code> rows should show <code>ea</code> in the last column.</p>
 </section>
 
 <!-- ============ STEP 2 ============ -->
-<section class="step" id="s2">
-  <header><span class="num">2</span><h2>History</h2><label class="tick"><input type="checkbox" id="done-s2"> Done</label></header>
+<section class="step" id="s2" data-tick="s2-sessions">
+  <header><span class="num">2</span><h2>Sessions</h2><label class="tick"><input type="checkbox" id="done-s2"> Done</label></header>
   <p>A model remembers nothing between calls. When a chat app seems to remember, the program around the model is sending the earlier messages again, every time. You are about to build that.</p>
-  <p>This is your first piece of <strong>context management</strong>: choosing what the model gets to see. More history means better answers and a bigger bill, because you pay for every token of history on every call. So you cap it.</p>
-<figure class="fig"><div class="in"><div class="dgwrap"><svg class="dg" viewBox="0 0 680 236" role="img" aria-label="Top: one model call contains the system prompt, the last ten turns and the new message. Older turns are left out. Bottom: prompt tokens rise with each message until the cap, then stay flat."><text x="20" y="20" class="th" text-anchor="start">What is sent on every call</text><rect x="20" y="34" width="26" height="44" rx="6" class="b out"/><rect x="52" y="34" width="26" height="44" rx="6" class="b out"/><rect x="84" y="34" width="26" height="44" rx="6" class="b out"/><text x="63" y="96" class="ts" text-anchor="middle">older turns: left out</text><g><rect x="128" y="34" width="112" height="44" rx="10" class="b code"/><text x="184.0" y="60.5" class="t" text-anchor="middle">System prompt</text></g><text x="184" y="96" class="ts" text-anchor="middle">the instructions</text><rect x="250" y="34" width="24" height="44" rx="6" class="b"/><rect x="278" y="34" width="24" height="44" rx="6" class="b"/><rect x="306" y="34" width="24" height="44" rx="6" class="b"/><rect x="334" y="34" width="24" height="44" rx="6" class="b"/><rect x="362" y="34" width="24" height="44" rx="6" class="b"/><rect x="390" y="34" width="24" height="44" rx="6" class="b"/><rect x="418" y="34" width="24" height="44" rx="6" class="b"/><rect x="446" y="34" width="24" height="44" rx="6" class="b"/><rect x="474" y="34" width="24" height="44" rx="6" class="b"/><rect x="502" y="34" width="24" height="44" rx="6" class="b"/><text x="388" y="96" class="ts" text-anchor="middle">the last 10 turns</text><g><rect x="540" y="34" width="120" height="44" rx="10" class="b "/><text x="600.0" y="60.5" class="t" text-anchor="middle">New message</text></g><text x="600" y="96" class="ts" text-anchor="middle">what you just sent</text><path d="M60,124 L60,212 L662,212" class="ln"/><path d="M60,204 L360,146 L654,146" class="ln data thick"/><path d="M360,128 L360,212" class="ln dash"/><text x="368" y="136" class="tl" text-anchor="start">the cap: turn 11 pushes turn 1 out</text><text x="68" y="134" class="ts" text-anchor="start">prompt tokens</text><text x="660" y="228" class="ts" text-anchor="end">messages you have sent</text></svg></div><figcaption><b>History is paid for on every call.</b> The line shows the shape only. Your real numbers are the <code>prompt_tokens</code> values in the Check below.</figcaption></div></figure>
+  <p>This is your first piece of <strong>context management</strong>: choosing what the model gets to see. It has two halves. What you send decides how good the answer is. How you send it decides what it costs.</p>
+  <div class="note"><p><b>You built this step once already.</b> The first version sent the last 10 turns with every call. This version replaces it, and the reason why is the lesson.</p></div>
+
+  <p><strong>The provider keeps a copy.</strong> Every call sends the whole conversation again. The provider remembers what it processed a moment ago and compares your new request with it, from the first word forward. The part that matches word for word is reused and billed at a fraction of the normal price. That is a <strong>cache hit</strong>. From the first word that differs, everything after it is processed again at full price. That is a <strong>cache miss</strong>.</p>
+  <p>Think of a bookmark. If the pages before it have not changed, you carry on from the bookmark. If someone tears out page 2, you read again from page 2, even though pages 3 to 200 are the same pages.</p>
+  <p><strong>Why the 10-turn window goes.</strong> For the first ten turns it was fine: each request was the last one with more added at the end. Once the window was full, each new turn pushed the oldest one out of the front. Every turn behind it moved up one place, so the request stopped matching straight after the instructions. From turn 11 on, nearly the whole request was full price on every call.</p>
+<figure class="fig"><div class="in"><div class="dgwrap"><svg class="dg" viewBox="0 0 680 252" role="img" aria-label="Two ways to send call 12. Before: with a 10-turn window, turn 1 is dropped, every turn moves up one place, and only the instructions match call 11. After: in a session, call 12 is call 11 with one more turn and a new message at the end, so everything before the new message matches."><text x="20" y="16" class="th" text-anchor="start">Before: the last 10 turns, once the window is full</text><text x="20" y="45.5" class="ts" text-anchor="start">call 11</text><g><rect x="108" y="26" width="100" height="30" rx="6" class="b"/><text x="158.0" y="45.5" class="t" text-anchor="middle">Instructions</text></g><g><rect x="214" y="26" width="40" height="30" rx="6" class="b"/><text x="234.0" y="45.5" class="t" text-anchor="middle">1</text></g><g><rect x="260" y="26" width="40" height="30" rx="6" class="b"/><text x="280.0" y="45.5" class="t" text-anchor="middle">2</text></g><g><rect x="306" y="26" width="40" height="30" rx="6" class="b"/><text x="326.0" y="45.5" class="t" text-anchor="middle">3</text></g><text x="372" y="45.5" class="ts " text-anchor="middle">…</text><g><rect x="398" y="26" width="40" height="30" rx="6" class="b"/><text x="418.0" y="45.5" class="t" text-anchor="middle">10</text></g><g><rect x="444" y="26" width="52" height="30" rx="6" class="b"/><text x="470.0" y="45.5" class="t" text-anchor="middle">new</text></g><text x="20" y="81.5" class="ts" text-anchor="start">call 12</text><g><rect x="108" y="62" width="100" height="30" rx="6" class="b ok"/><text x="158.0" y="81.5" class="t" text-anchor="middle">Instructions</text></g><g><rect x="214" y="62" width="40" height="30" rx="6" class="b risk"/><text x="234.0" y="81.5" class="t" text-anchor="middle">2</text></g><g><rect x="260" y="62" width="40" height="30" rx="6" class="b risk"/><text x="280.0" y="81.5" class="t" text-anchor="middle">3</text></g><g><rect x="306" y="62" width="40" height="30" rx="6" class="b risk"/><text x="326.0" y="81.5" class="t" text-anchor="middle">4</text></g><text x="372" y="81.5" class="ts risk" text-anchor="middle">…</text><g><rect x="398" y="62" width="40" height="30" rx="6" class="b risk"/><text x="418.0" y="81.5" class="t" text-anchor="middle">11</text></g><g><rect x="444" y="62" width="52" height="30" rx="6" class="b"/><text x="470.0" y="81.5" class="t" text-anchor="middle">new</text></g><text x="108" y="110" class="ts ok" text-anchor="start">reused</text><text x="214" y="110" class="ts risk" text-anchor="start">full price again: every turn has moved one place</text><path d="M20,126 L660,126" class="ln"/><text x="20" y="148" class="th" text-anchor="start">After: one session, added to at the end</text><text x="20" y="177.5" class="ts" text-anchor="start">call 11</text><g><rect x="108" y="158" width="100" height="30" rx="6" class="b"/><text x="158.0" y="177.5" class="t" text-anchor="middle">Instructions</text></g><g><rect x="214" y="158" width="40" height="30" rx="6" class="b"/><text x="234.0" y="177.5" class="t" text-anchor="middle">1</text></g><g><rect x="260" y="158" width="40" height="30" rx="6" class="b"/><text x="280.0" y="177.5" class="t" text-anchor="middle">2</text></g><g><rect x="306" y="158" width="40" height="30" rx="6" class="b"/><text x="326.0" y="177.5" class="t" text-anchor="middle">3</text></g><text x="372" y="177.5" class="ts " text-anchor="middle">…</text><g><rect x="398" y="158" width="40" height="30" rx="6" class="b"/><text x="418.0" y="177.5" class="t" text-anchor="middle">10</text></g><g><rect x="444" y="158" width="52" height="30" rx="6" class="b"/><text x="470.0" y="177.5" class="t" text-anchor="middle">new</text></g><text x="20" y="213.5" class="ts" text-anchor="start">call 12</text><g><rect x="108" y="194" width="100" height="30" rx="6" class="b ok"/><text x="158.0" y="213.5" class="t" text-anchor="middle">Instructions</text></g><g><rect x="214" y="194" width="40" height="30" rx="6" class="b ok"/><text x="234.0" y="213.5" class="t" text-anchor="middle">1</text></g><g><rect x="260" y="194" width="40" height="30" rx="6" class="b ok"/><text x="280.0" y="213.5" class="t" text-anchor="middle">2</text></g><g><rect x="306" y="194" width="40" height="30" rx="6" class="b ok"/><text x="326.0" y="213.5" class="t" text-anchor="middle">3</text></g><text x="372" y="213.5" class="ts ok" text-anchor="middle">…</text><g><rect x="398" y="194" width="40" height="30" rx="6" class="b ok"/><text x="418.0" y="213.5" class="t" text-anchor="middle">10</text></g><g><rect x="444" y="194" width="40" height="30" rx="6" class="b ok"/><text x="464.0" y="213.5" class="t" text-anchor="middle">11</text></g><g><rect x="490" y="194" width="52" height="30" rx="6" class="b"/><text x="516.0" y="213.5" class="t" text-anchor="middle">new</text></g><text x="108" y="242" class="ts ok" text-anchor="start">reused: the start and every earlier turn</text><text x="516" y="242" class="ts" text-anchor="middle">full price</text></svg></div><figcaption><b>Same turns, different bill.</b> Dropping the oldest turn moves every turn behind it, so only the instructions still match the call before. Adding at the end leaves everything already sent where it was.</figcaption></div></figure>
+  <p><strong>Two rules replace it.</strong></p>
+  <ol>
+    <li><strong>Write the start once.</strong> When a conversation begins, the harness builds the instructions: <code>system.md</code> plus one line saying where it is running (agent, model, date). That text is saved and sent word for word on every call until the conversation ends.</li>
+    <li><strong>Only add to the end.</strong> Each new message goes after everything already sent. Nothing sent before is edited, reordered or dropped.</li>
+  </ol>
+  <p><strong>A session keeps the bill bounded.</strong> A context that only grows needs somewhere to stop. A <strong>session</strong> is one conversation. It ends when you send <code>/new</code>, or when 60 minutes pass with no message. The next message starts a fresh one: the instructions are built again and the earlier chat is not sent. You pay for one miss per session instead of one per call. Step 9 handles a session that runs long before it ends.</p>
+  <p><strong>What it costs you.</strong> A new session knows nothing of the last one. From step 5 your food, time and goals survive, because they live in tables that tools read. The chat itself does not. Memory across sessions is Phase 5.</p>
+  <p><strong>You watch it in the viewer.</strong> The viewer shows only what is logged, so this step logs a <code>session_start</code> event that holds the exact start text. From that and the requests already in the log, the viewer marks each message in a call as <em>start</em>, <em>sent before</em> or <em>new this call</em>, and shows how many prompt tokens the provider reported as cached.</p>
+  <p class="small">The design reference is <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/memory">Hermes Agent</a>, an open-source harness that calls this a frozen snapshot: built once when a session starts and left alone until it ends, so the provider's cache stays valid. You are building your own version. Nothing from Hermes is installed or copied. Phase 3 (Cost) measures caching properly. This step only makes sure the shape of your requests does not fight it.</p>
 
   <p class="lab">Give Claude Code this</p>
   <div class="codebox prompt">
     <header>Prompt</header>
-    <pre>Do Phase 1 step 2: conversation history.
+    <pre>Do Phase 1 step 2: sessions. This replaces the 10-turn history window that is in the code now.
 
-In agents/ea/agent.py, respond() sends the last 10 turns with each model call. A turn is one message from me plus the reply. Read them from the events table (kind "message" and "reply", domain "ea"), oldest first, and place them as user and assistant messages between the system prompt and the new message. Put the number in config.py as HISTORY_TURNS.
+A session is one conversation. Its start text is written once and never changes. Everything after that is only added to the end.
 
-Add a helper in core/events.py for reading recent events. The agent does not write SQL against the events table itself.
+core/sessions.py (shared; it knows nothing about any agent, and the agent hands it the start text):
+- A session starts when the domain has none yet, when the newest event in that domain is older than SESSION_IDLE_MINUTES, or when a new one is asked for.
+- Starting one logs a session_start event in that domain. Its payload holds the start text exactly as it will be sent, and the reason: "first", "idle" or "new".
+- A session's turns are the message and reply events logged after its session_start and before the next one. A message that never got a reply is skipped.
+- The current time is passed in as an argument, so tests never sleep.
 
-Tests, using a temporary database: history comes back in the right order, is capped at HISTORY_TURNS, and ignores events from other domains.
+agents/ea/agent.py:
+- The start text is prompts/system.md plus one line: the agent's name, the model id, and the date and weekday the session started.
+- The start text is built in one place, and only when a session starts. respond() reads it back from the session_start event, never from disk.
+- respond() sends: the start text, then every turn of this session oldest first, then the new message. There is no cap on turns.
+- new_session() starts a fresh session and returns a one-line confirmation.
 
-Done means: I tell the bot my name, then ask "what's my name?" in my next message, and it answers correctly.</pre>
+channels/telegram.py: the message "/new" calls new_session() and sends back the confirmation. It never reaches the model.
+
+config.py: remove HISTORY_TURNS. Add SESSION_IDLE_MINUTES = 60.
+core/events.py: add the read helpers core/sessions.py needs and remove recent() if nothing uses it. Only core/events.py writes SQL against the events table.
+CLAUDE.md: add sessions to the core line under Layout.
+
+viewer (still read-only, still only config and the standard library):
+- /api/status reports session_idle_minutes in place of history_turns.
+- RUNS: a divider row at every session_start, showing the time and the reason.
+- CONTEXT &amp; RESPONSE, for the selected call: mark each message "start", "sent before" or "new this call" by comparing the request with the previous answered request in the same session. Add a CACHED meter: cached tokens out of prompt tokens. If the previous answered request is not an exact beginning of this one, show a red "start changed" warning.
+
+Tests first, using a temporary database and no network. Replace tests/test_history.py with tests for sessions:
+- the first message starts a session; a message 5 minutes later joins it; a message 61 minutes later starts another
+- new_session() starts one even when the last message was seconds ago
+- the second request in a session begins with the whole first request, unchanged, and only adds messages after it
+- editing system.md in the middle of a session does not change what is sent until the next session
+- turns from an earlier session, and from other domains, are not sent
+- "/new" does not call the gateway
+- the viewer's status reports session_idle_minutes
+
+Done means: I tell the bot my name, ask "what's my name?" and it answers correctly. I send /new, ask again, and it does not know.</pre>
   </div>
 
   <p class="lab">Read the diff</p>
   <ul>
-    <li>Find where the messages list is built. The order should be: system prompt, old turns, new message.</li>
-    <li>Work out what happens to turn 11. It is left out. The bot forgets on purpose. Real long-term memory is Phase 5.</li>
+    <li>Find where the start text is built. It should be built in one place and only when a session starts. Everything else reads it back from the <code>session_start</code> event.</li>
+    <li>Find the idle check. Work out what the 60 minutes are counted from.</li>
+    <li>Find the test that compares two requests from one session. The second must begin with the whole of the first. That test is your alarm for a broken cache: if a later change reorders or rewrites anything already sent, it fails.</li>
+    <li>Work out what the bot knows straight after <code>/new</code>. Nothing of the chat. It forgets on purpose.</li>
     <li>Look at how the tests get a temporary database. You will see the same trick in every later step, because tests must never touch your real <code>ea.db</code>.</li>
   </ul>
 
   <p class="lab">Check</p>
-  <p>Tell the bot your name. In the next message ask what your name is. Then look at what history costs:</p>
+  <p><strong>1. It remembers inside a session and forgets across them.</strong> Tell the bot your name. In the next message ask what your name is. Then send:</p>
+  <div class="codebox">
+    <header>You, in Telegram</header>
+    <pre>/new</pre>
+  </div>
+  <p>Ask for your name again. It should not know.</p>
+  <p><strong>2. The start is frozen.</strong> In the middle of a session, add this line to <code>agents/ea/prompts/system.md</code> and save the file:</p>
+  <div class="codebox">
+    <header>system.md</header>
+    <pre>Always answer in French.</pre>
+  </div>
+  <p>Say hello. The reply is still in English, because this session's start text was saved before your edit. Send <code>/new</code> and say hello again: French. Remove the line and send <code>/new</code> once more to get back to normal.</p>
+  <p><strong>3. The requests only grow.</strong> Start the viewer, then send five messages in one session:</p>
   <div class="codebox">
     <header>Terminal</header>
-    <pre>sqlite3 ea.db "select payload from events where kind='model_call' order by id desc limit 4"</pre>
+    <pre>python -m viewer.server</pre>
   </div>
-  <p>Find <code>prompt_tokens</code> in each row. It grows with every message you send, until the cap. That number is the reason for the cap.</p>
+  <p>Click the latest run and read CONTEXT &amp; RESPONSE. One message is marked <em>new this call</em>. Everything above it is <em>start</em> or <em>sent before</em>. The CACHED meter should rise as the session gets longer. The same numbers, straight from the database:</p>
+  <div class="codebox">
+    <header>Terminal</header>
+    <pre>sqlite3 Database/ea.db "select json_extract(payload,'$.usage.prompt_tokens') as prompt, json_extract(payload,'$.usage.prompt_tokens_details.cached_tokens') as cached from events where kind='model_call' order by id desc limit 5"</pre>
+  </div>
+  <div class="note"><p><b>Two different signals:</b> the cached count comes from the provider. It can be zero on a short prompt and it can miss now and then, so read the trend across a session, not a single call. The red "start changed" warning comes from your own log: the viewer found a request that does not begin with the one before it. That one should never appear.</p></div>
 </section>
 
 <!-- ============ STEP 3 ============ -->
@@ -919,17 +982,19 @@ Done means: I tell the bot my name, then ask "what's my name?" in my next messag
 core/tools.py:
 - A Tool has a name, a description, a JSON schema for its arguments, and a Python function.
 - A small registry: register a tool, look one up by name, and export a list of tools in the OpenAI-style format OpenRouter expects ({"type": "function", "function": {...}}).
+- The exported list is always in the same order, sorted by name. The tool list is sent on every call, so it is part of what the provider caches.
 
 core/gateway.py:
 - ask() accepts an optional tools list and sends it with the request.
 - ask() returns the whole assistant message (a dict with content and, when present, tool_calls) instead of only the text. Update agents/ea/agent.py to match.
+- Messages go out with every field they arrived with (tool_calls, tool_call_id, reasoning_details). Redaction changes text and never drops a field. A reasoning model needs its own reasoning sent back along with the tool results.
 - Add "require_parameters": true to the provider settings, so OpenRouter only routes to providers that support tools.
 - Redaction must handle every message shape: content that is None, and messages with role "tool". Tool results are redacted like any other outgoing text.
 - The model_call event also records how many tool calls the model asked for.
 - Fix a small bug while you are there: the card pattern also swallows the space after the number, so "4111 1111 1111 1111 and" becomes "[CARD]and". Add a test for it.
 
 Tests, with the HTTP call stubbed so nothing touches the network:
-- a fake tool exports to the right JSON shape
+- a fake tool exports to the right JSON shape, and two tools export in name order whichever was registered first
 - ask() returns tool_calls when the stubbed response contains them
 - redaction does not crash when content is None, and does redact a card number inside a tool message
 
@@ -984,10 +1049,11 @@ core/loop.py, one function: run(messages, tools, parent_id, max_steps) -&gt; str
 - Otherwise append the assistant message, run every requested tool, append one role "tool" message per call (with its tool_call_id), and call the gateway again.
 - If a tool raises, the tool name does not exist, or the arguments are not valid JSON: do not crash. Send the error back to the model as that tool's result so it can recover.
 - After max_steps model calls without a text answer, stop and return a short "I couldn't finish that" message.
-- Log each tool run as a tool_call event (name, arguments, result or error, seconds). Its parent is the model_call event that asked for it, so the gateway needs to hand back the id of the model_call event it logs.
+- Log each tool run as a tool_call event (name, arguments, tool_call_id, result or error, seconds). Its parent is the model_call event that asked for it, so the gateway needs to hand back the id of the model_call event it logs.
 - Put MAX_STEPS = 6 in config.py.
 
 agents/ea/agent.py: respond() now calls loop.run(), with an empty tool list for now.
+core/sessions.py: a session's context now includes tool traffic. When a later message arrives in the same session, the earlier tool requests and tool results are sent again in their original order and wording, rebuilt from the log. An assistant message is sent again exactly as it came back, reasoning_details included. Nothing already sent is dropped, shortened or reworded. A tool request with no logged result (the bot stopped in the middle of a run) is answered "Not run" when the session is rebuilt, so every request has an answer and the model knows it did not happen.
 channels/telegram.py: split a reply longer than 4096 characters into several messages. That is Telegram's limit.
 
 Tests, all against a stubbed gateway with no network:
@@ -997,6 +1063,8 @@ Tests, all against a stubbed gateway with no network:
 - a tool that raises: the error text reaches the model and the loop continues
 - an unknown tool name: the same
 - a model that never stops asking: the loop ends after max_steps
+- a second message in the same session: its first request begins with every message of the first run, unchanged, tool request and tool result included
+- a tool request whose result was never logged comes back as "Not run" in the next request
 
 Done means: pytest passes and the bot still chats normally.</pre>
   </div>
@@ -1008,6 +1076,8 @@ Done means: pytest passes and the bot still chats normally.</pre>
     <li>After a tool runs, two kinds of message are added before the next model call. Which, and in which order? The model's own request has to be included, because the model has no memory. The next call must show it what it asked for and what came back.</li>
     <li>What exactly does the model receive when a tool crashes?</li>
     <li>What happens when the model asks for two tools in one reply?</li>
+    <li>You send a second message in the same session. What does its first request begin with? Every message of the first run, tool requests and results included. They stay for two reasons: the model can see what it already did, and the new request still begins with the previous one, word for word (step 2).</li>
+    <li>Find where a missing tool result becomes "Not run". Every request the model made has to have an answer in the next call, even if the answer is that nothing happened. A request left without one can make the provider reject every call after it.</li>
   </ul>
   <p>If <code>loop.py</code> is much longer than about 80 lines, or has grown classes, ask Claude Code to simplify it. Small is the point.</p>
 
@@ -1039,8 +1109,9 @@ caffeinate -s python -m channels.telegram</pre>
     <li><strong>One tool, one job.</strong> Small models choose better between four clear tools than inside one tool with many modes.</li>
     <li><strong>The description is a prompt.</strong> Say what the tool does and when to use it.</li>
     <li><strong>Return a short sentence.</strong> The result goes back to the model, so write it for a reader: "Saved: lunch, dal and rice".</li>
+    <li><strong>Write errors as instructions.</strong> A bare "failed" gets retried blindly. "meal must be one of breakfast, lunch, dinner, snack" gets fixed on the next call.</li>
   </ul>
-  <div class="note"><p><b>A trap you would otherwise hit:</b> you set a goal for "AI learning", the model logs time under "ai study", and the review says you have done nothing. The names have to match. The prompt below handles it in two ways. Category names get a fixed format, and the EA is told the existing categories on every turn.</p></div>
+  <div class="note"><p><b>A trap you would otherwise hit:</b> you set a goal for "AI learning", the model logs time under "ai study", and the review says you have done nothing. The names have to match. The prompt below handles it in two ways. Category names get a fixed format, and the EA is told the existing categories at the start of every session.</p></div>
 <figure class="fig"><div class="in"><div class="dgwrap"><svg class="dg" viewBox="0 0 680 146" role="img" aria-label="Without the fix the goal is named ai-learning and the time entry ai study, so the review reports 0 of 600 minutes. With the fix both use ai-learning and the review reports 120 of 600."><text x="20" y="14" class="th" text-anchor="start">Without the fix</text><text x="370" y="14" class="th" text-anchor="start">With the fix</text><path d="M340,8 L340,140" class="ln"/><g><rect x="20" y="26" width="150" height="46" rx="10" class="b data"/><text x="95.0" y="46.0" class="t tm" text-anchor="middle">ai-learning</text><text x="95.0" y="61.0" class="ts" text-anchor="middle">the goal</text></g><g><rect x="20" y="88" width="150" height="46" rx="10" class="b data"/><text x="95.0" y="108.0" class="t tm" text-anchor="middle">ai study</text><text x="95.0" y="123.0" class="ts" text-anchor="middle">the time entry</text></g><g><rect x="214" y="54" width="110" height="52" rx="10" class="b risk"/><text x="269.0" y="77.0" class="t" text-anchor="middle">0 of 600</text><text x="269.0" y="92.0" class="ts" text-anchor="middle">names differ</text></g><path d="M170,49 L211,72" class="ln risk" marker-end="url(#ah-risk)"/><path d="M170,111 L211,88" class="ln risk" marker-end="url(#ah-risk)"/><g><rect x="370" y="26" width="150" height="46" rx="10" class="b data"/><text x="445.0" y="46.0" class="t tm" text-anchor="middle">ai-learning</text><text x="445.0" y="61.0" class="ts" text-anchor="middle">the goal</text></g><g><rect x="370" y="88" width="150" height="46" rx="10" class="b data"/><text x="445.0" y="108.0" class="t tm" text-anchor="middle">ai-learning</text><text x="445.0" y="123.0" class="ts" text-anchor="middle">the time entry</text></g><g><rect x="564" y="54" width="110" height="52" rx="10" class="b ok"/><text x="619.0" y="77.0" class="t" text-anchor="middle">120 of 600</text><text x="619.0" y="92.0" class="ts" text-anchor="middle">names match</text></g><path d="M520,49 L561,72" class="ln ok" marker-end="url(#ah-ok)"/><path d="M520,111 L561,88" class="ln ok" marker-end="url(#ah-ok)"/></svg></div><figcaption><b>The model picks the category name each time.</b> Unless it is told the existing names, it will invent a near miss.</figcaption></div></figure>
 
   <p class="lab">Give Claude Code this</p>
@@ -1057,12 +1128,13 @@ agents/ea/tools.py, four tools registered through core/tools:
 Rules:
 - The EA creates and owns its three tables (ea_food, ea_time, ea_goals) in the same database file. Nothing in core/ knows about them.
 - Every tool returns a short plain-text string the model can read, for example "Saved: lunch, dal and rice".
+- Every error says what to try next. Not "invalid meal" but "meal must be one of breakfast, lunch, dinner, snack. Pick the closest and call again."
 - Category names are lower-case with hyphens, for example ai-learning. log_time's description tells the model to reuse an existing goal category when one fits.
-- On every turn, respond() adds the current goal categories to the end of the system prompt, so the model knows the exact names.
+- The start text built when a session starts (step 2) gains one line listing the current goal categories, so the model knows the exact names. It is read once per session and never updated during it. A goal set in the middle of a session reaches the model through the set_goal request and result, which stay in the session's context.
 - respond() now passes the four tools to loop.run().
 - Rewrite agents/ea/prompts/system.md: what the EA is for, that it logs food and time whenever I mention them without asking first, and that it answers briefly once its tools have run.
 
-Tests, using a temporary database: each tool writes or reads the right rows; review_goals counts only the last 7 days; calling set_goal twice for one category updates it instead of adding a second row.
+Tests, using a temporary database: each tool writes or reads the right rows; review_goals counts only the last 7 days; calling set_goal twice for one category updates it instead of adding a second row; a new session's start text lists the existing goal categories; setting a goal in the middle of a session leaves that session's start text unchanged; a bad meal value returns an error that names the allowed values.
 
 Done means: I send "had dal and rice for lunch and did 2h of AI study" and rows appear in ea_food and ea_time.</pre>
   </div>
@@ -1071,9 +1143,9 @@ Done means: I send "had dal and rice for lunch and did 2h of AI study" and rows 
   <ul>
     <li>Read the four descriptions in <code>agents/ea/tools.py</code> as if you were the model and knew nothing else. Would you know when to use each one? Edit them yourself until you would. This is the part of the step that is most worth doing by hand.</li>
     <li>Find where the three tables are created. It should be inside <code>agents/ea/</code>, never in <code>core/</code>.</li>
-    <li>Open <code>prompts/system.md</code>. That file, the goal categories, the last ten turns and the four tool descriptions are everything the model knows about you. That is the EA's context.</li>
+    <li>Open <code>prompts/system.md</code>. That file, the goal categories, this session so far and the four tool descriptions are everything the model knows about you. That is the EA's context.</li>
   </ul>
-<figure class="fig"><div class="in"><div class="inout"><div class="yes"><h4>In the context, every call</h4><ul><li><code>system.md</code>, the instructions</li><li>your current goal categories</li><li>the four tool descriptions</li><li>the last ten turns</li><li>your new message</li><li>tool requests and results from this run</li></ul></div><div class="no"><h4>Not in the context</h4><ul><li>anything older than ten turns</li><li>the rows in <code>ea_food</code>, <code>ea_time</code>, <code>ea_goals</code>, unless a tool reads them</li><li>the events log</li><li>your Python code</li><li>anything else on your Mac</li></ul></div></div><figcaption><b>The model knows the left column and nothing else.</b> If the EA gets something wrong, the first question is whether the fact was on the left.</figcaption></div></figure>
+<figure class="fig"><div class="in"><div class="inout"><div class="yes"><h4>In the context, every call</h4><ul><li>the start text: <code>system.md</code>, the line about where it runs, and your goal categories as they were when the session began</li><li>the four tool descriptions</li><li>every earlier message of this session, tool requests and results included</li><li>your new message</li><li>tool requests and results from this run</li></ul></div><div class="no"><h4>Not in the context</h4><ul><li>earlier sessions</li><li>the rows in <code>ea_food</code>, <code>ea_time</code>, <code>ea_goals</code>, unless a tool reads them</li><li>the events log</li><li>your Python code</li><li>anything else on your Mac</li></ul></div></div><figcaption><b>The model knows the left column and nothing else.</b> If the EA gets something wrong, the first question is whether the fact was on the left.</figcaption></div></figure>
 
   <p class="lab">Check</p>
   <p>Send these two messages, one after the other:</p>
@@ -1088,9 +1160,10 @@ Done means: I send "had dal and rice for lunch and did 2h of AI study" and rows 
   <p>Then look at the tables:</p>
   <div class="codebox">
     <header>Terminal</header>
-    <pre>sqlite3 ea.db "select * from ea_goals; select * from ea_food; select * from ea_time"</pre>
+    <pre>sqlite3 Database/ea.db "select * from ea_goals; select * from ea_food; select * from ea_time"</pre>
   </div>
   <p>One goal, one meal, one time entry of 120 minutes. The time entry's category should match the goal's category exactly.</p>
+  <p>Send both messages in one session. The goal was set after the session started, so its category is not in the start text. The model can still use the exact name, because the <code>set_goal</code> request and result from your first message are still in the context.</p>
 </section>
 
 <!-- ============ STEP 6 ============ -->
@@ -1127,7 +1200,7 @@ Done means: pytest passes and the step 5 messages still work end to end.</pre>
   <div class="codebox">
     <header>Terminal</header>
     <pre>pytest -q
-sqlite3 ea.db "select id, payload from events where kind='policy_refused'"</pre>
+sqlite3 Database/ea.db "select id, payload from events where kind='policy_refused'"</pre>
   </div>
   <p>The second command shows the refusal you caused on purpose.</p>
 </section>
@@ -1172,8 +1245,147 @@ python -m core.events trace last</pre>
 </section>
 
 <!-- ============ STEP 8 ============ -->
-<section class="step" id="s8">
-  <header><span class="num">8</span><h2>Ship</h2><label class="tick"><input type="checkbox" id="done-s8"> Done</label></header>
+<section class="step" id="s8" data-tick="s8-ask">
+  <header><span class="num">8</span><h2>Ask the user</h2><label class="tick"><input type="checkbox" id="done-s8"> Done</label></header>
+  <p>Some decisions are yours. Say "set a goal for reading" and a model that guesses five hours a week has saved the wrong thing. Until now it had two options: guess, or stop and reply in text, which ends the run and loses its place.</p>
+  <p>This step adds a third: a tool for asking you. The model calls <code>ask_user</code> with one question and, if it wants, a short list of choices. The harness sends the question to Telegram and pauses the run. Your next message is the answer. It goes back to the model as that tool's result, and the loop carries on from where it stopped.</p>
+  <p>It is a tool, but your Python does not answer it. You do. The harness only carries the question out and the answer back. Three things follow:</p>
+  <ul>
+    <li><strong>It goes through policy like any other tool.</strong> It has to be on the EA's allowlist.</li>
+    <li><strong>Every request still gets an answer.</strong> If the session ends before you reply, the question is answered "No answer".</li>
+    <li><strong>When nobody is there, it must not wait.</strong> A run with no person on the other end, such as the eval runner in Phase 2, is told: "Nobody can answer. Assume what is most reasonable and say what you assumed."</li>
+  </ul>
+
+  <p class="lab">Give Claude Code this</p>
+  <div class="codebox prompt">
+    <header>Prompt</header>
+    <pre>Do Phase 1 step 8: a tool for asking me.
+
+core/tools.py: register ask_user(question, choices). choices is an optional list of short strings. Its description tells the model to use it when a decision is mine and a wrong guess would waste the run, to ask one question at a time, and never to ask for something another tool can look up.
+
+core/loop.py:
+- ask_user goes through the policy check like every other tool.
+- When the model asks for it, the loop first runs any other tools requested in the same reply, then stops and returns the question for the channel to send. Choices are shown as a numbered list. Log a question event under the model_call that asked.
+- run() takes a flag saying whether a person can answer. When nobody can, ask_user is answered at once with: "Nobody can answer. Assume what is most reasonable and say what you assumed."
+
+core/sessions.py:
+- When the next message arrives in the same session and a question is waiting, that message is the tool result for the waiting ask_user request, not a new user turn. The loop resumes from there.
+- If the session ends first, the waiting request is answered "No answer" whenever that session is rebuilt.
+
+agents/ea: add ask_user to the EA's allowlist. Add one line to prompts/system.md: ask before saving something when a number or a choice is missing and it is mine to give; never ask before logging food or time.
+
+Tests, with a stubbed gateway and a temporary database:
+- the model asks: run() returns the question with numbered choices and makes no further model call
+- the next message resumes the run: its first request ends with my answer as the tool result for that request
+- ask_user and another tool in one reply: the other tool runs, then the question goes out
+- nobody can answer: the model gets the "assume" text and the run continues
+- ask_user missing from the allowlist is refused like any other tool
+
+Done means: I send "set a goal for reading" with no hours. The bot asks how many hours a week. I answer "3", and ea_goals gets a reading goal of 180 minutes.</pre>
+  </div>
+
+  <p class="lab">Read the diff</p>
+  <ul>
+    <li>Find where the loop stops for a question. It is a third way out of the loop, next to a text answer and the step cap. Add it to your drawing.</li>
+    <li>Find how your next message becomes a tool result. Why not send it as an ordinary user message? Because the model's request would be left without an answer (step 4).</li>
+    <li>Find the flag for "nobody can answer". Nothing sets it to false yet. Phase 2's eval runner will.</li>
+  </ul>
+
+  <p class="lab">Check</p>
+  <div class="codebox">
+    <header>You, in Telegram</header>
+    <pre>set a goal for reading</pre>
+  </div>
+  <p>It should ask how many hours. Answer with a number, then look:</p>
+  <div class="codebox">
+    <header>Terminal</header>
+    <pre>sqlite3 Database/ea.db "select * from ea_goals"
+python -m core.events trace last</pre>
+  </div>
+  <p>The trace of your answer starts with a tool result, not with a fresh question to the model. Then send "had toast for breakfast". It should log it without asking. A bot that asks about everything is worse than one that guesses.</p>
+</section>
+
+<!-- ============ STEP 9 ============ -->
+<section class="step" id="s9">
+  <header><span class="num">9</span><h2>Compaction</h2><label class="tick"><input type="checkbox" id="done-s9"> Done</label></header>
+  <p>A session only grows (step 2). Every call sends all of it again, so a long session gets slower and dearer with each message, and one day it would not fit in the model's window at all. Sixty idle minutes ends most sessions before that matters. This step handles the ones that run long.</p>
+  <p><strong>First, see it.</strong> <code>/context</code> replies with what is filling the window right now. It reads the log and never calls the model, so it costs nothing.</p>
+  <div class="codebox">
+    <header>Example · your numbers will differ</header>
+    <pre>session #431 · started 21:04 · 14 turns
+
+start text          310 tok
+tools (5)           640 tok
+summary               0 tok
+conversation      5,480 tok
+
+last call         6,430 in · 5,890 cached · 71 out
+window            6,430 of 1,000,000 · compacts at 50,000</pre>
+  </div>
+  <p class="small">The totals come from the provider. The split between the parts is an estimate by length, the same one the viewer uses.</p>
+  <p><strong>Then, shrink it.</strong> <strong>Compaction</strong> replaces the conversation so far with a short summary and carries on. It happens by itself when the last call's prompt passes a limit you set, or when you send <code>/compact</code>.</p>
+  <p><strong>The hard part is step 2's rule:</strong> never change what was already sent. Compaction keeps to it in three ways.</p>
+  <ul>
+    <li><strong>The log is never touched.</strong> Every message stays in <code>events</code>. Compaction adds one new event that holds the summary. From here on, what is stored and what is sent are two different things.</li>
+    <li><strong>The start text stays word for word.</strong> Only the conversation after it is replaced, so the instructions are still a cache hit.</li>
+    <li><strong>After it, the context only grows again.</strong> Start text, then the summary, then every turn since. You pay one planned miss on the conversation, the same as at a session boundary, and then the cache works as before.</li>
+  </ul>
+<figure class="fig"><div class="in"><div class="dgwrap"><svg class="dg" viewBox="0 0 680 160" role="img" aria-label="Top row, the log: the start text, turns 1 to 14, a summary event, then turns 15 and 16. Nothing is removed. Bottom row, what is sent after compaction: the unchanged start text, the summary, turns 15 and 16 and the new message."><text x="20" y="16" class="th" text-anchor="start">Stored in the log: every turn, for good</text><g><rect x="20" y="26" width="96" height="30" rx="6" class="b"/><text x="68.0" y="45.5" class="t" text-anchor="middle">Start text</text></g><g><rect x="122" y="26" width="40" height="30" rx="6" class="b"/><text x="142.0" y="45.5" class="t" text-anchor="middle">1</text></g><g><rect x="168" y="26" width="40" height="30" rx="6" class="b"/><text x="188.0" y="45.5" class="t" text-anchor="middle">2</text></g><g><rect x="214" y="26" width="40" height="30" rx="6" class="b"/><text x="234.0" y="45.5" class="t" text-anchor="middle">3</text></g><text x="280" y="45.5" class="ts" text-anchor="middle">…</text><g><rect x="306" y="26" width="40" height="30" rx="6" class="b"/><text x="326.0" y="45.5" class="t" text-anchor="middle">14</text></g><g><rect x="352" y="26" width="86" height="30" rx="6" class="b data"/><text x="395.0" y="45.5" class="t" text-anchor="middle">Summary</text></g><g><rect x="444" y="26" width="40" height="30" rx="6" class="b"/><text x="464.0" y="45.5" class="t" text-anchor="middle">15</text></g><g><rect x="490" y="26" width="40" height="30" rx="6" class="b"/><text x="510.0" y="45.5" class="t" text-anchor="middle">16</text></g><text x="20" y="92" class="th" text-anchor="start">Sent to the model after compaction</text><g><rect x="20" y="102" width="96" height="30" rx="6" class="b ok"/><text x="68.0" y="121.5" class="t" text-anchor="middle">Start text</text></g><g><rect x="122" y="102" width="86" height="30" rx="6" class="b data"/><text x="165.0" y="121.5" class="t" text-anchor="middle">Summary</text></g><g><rect x="214" y="102" width="40" height="30" rx="6" class="b"/><text x="234.0" y="121.5" class="t" text-anchor="middle">15</text></g><g><rect x="260" y="102" width="40" height="30" rx="6" class="b"/><text x="280.0" y="121.5" class="t" text-anchor="middle">16</text></g><g><rect x="306" y="102" width="52" height="30" rx="6" class="b"/><text x="332.0" y="121.5" class="t" text-anchor="middle">new</text></g><text x="20" y="150" class="ts ok" text-anchor="start">unchanged, still reused</text><text x="380" y="121.5" class="ts" text-anchor="start">turns 1 to 14: in the log, no longer sent</text></svg></div><figcaption><b>Stored is not the same as sent.</b> The log keeps every turn. The model gets the start text, the summary and whatever came after it.</figcaption></div></figure>
+  <p><strong>What it costs you.</strong> A summary drops detail. Anything a tool saved to a table is safe. A number you mentioned once in chat may not be. That is the trade: a cheaper session that remembers the gist. One more rule: never compact between a tool request and its result, or the model is left holding half an action.</p>
+  <p class="small">Steps 8 and 9 follow the design in Paweł Huryn's <a href="https://www.productcompass.pm/p/build-your-own-agent-harness">Agent Harness: Build Your Own Claude Code in 15 Steps</a>. Like Hermes, it is a reference only. Nothing from it is installed or copied.</p>
+
+  <p class="lab">Give Claude Code this</p>
+  <div class="codebox prompt">
+    <header>Prompt</header>
+    <pre>Do Phase 1 step 9: /context and compaction.
+
+/context (channels/telegram.py, with the numbers from core/sessions.py):
+- Replies with the current session's id, start time and turn count; an estimate of the tokens in the start text, the tool list, the summary and the conversation; the last call's prompt, cached and completion tokens; and the window size and compaction limit from config.py.
+- It reads the log only. It never calls the model.
+
+Compaction (core/sessions.py):
+- compact(session) asks the model, through the gateway, for a summary and logs it as a compaction event in that session. The request is the session's context with the summary instruction added as the last message. Nothing in the log is changed or removed.
+- After a compaction the context is: the session's start text, unchanged; one user message that begins "Summary of the conversation so far:"; then every turn logged after the compaction event.
+- It runs by itself before a call when the previous call's prompt_tokens passed COMPACT_AT_TOKENS, and on demand with /compact.
+- Never compact while a tool request is waiting for its result. A waiting ask_user question counts.
+- The summary instruction lives in agents/ea/prompts/compact.md: keep names, numbers, decisions, open questions and what the tools already did; drop small talk.
+
+config.py: COMPACT_AT_TOKENS = 50_000.
+
+viewer: a divider row at every compaction event. In CONTEXT &amp; RESPONSE the summary is its own part, and the first request after a compaction is marked "compacted", not "start changed".
+
+Tests, with a stubbed gateway and a temporary database:
+- below the limit nothing compacts
+- above the limit: the next request is the start text, the summary, then the new message, and the start text is identical to before
+- every earlier event is still in the log
+- a session with a waiting tool request is not compacted
+- /context does not call the gateway
+- after a compaction, each new request begins with the whole of the one before it again
+
+Done means: with COMPACT_AT_TOKENS set to 300 I tell the bot my name, chat until it compacts, and it still knows my name. With the limit back at 50,000 the same chat does not compact.</pre>
+  </div>
+
+  <p class="lab">Read the diff</p>
+  <ul>
+    <li>After a compaction, count the events before the compaction event. They are all still there.</li>
+    <li>Find where the context is built after a compaction. Three parts, in order. Compare the start text with the one from before. It must be identical.</li>
+    <li>Find the request that asks for the summary. It is the whole session with one instruction added at the end, so it reuses the cache one last time.</li>
+    <li>Find the guard for a waiting tool request.</li>
+    <li>Open <code>prompts/compact.md</code> and edit it yourself. That file decides what the EA forgets.</li>
+  </ul>
+
+  <p class="lab">Check</p>
+  <p>Set <code>COMPACT_AT_TOKENS = 300</code> in <code>config.py</code> and restart the bot. Tell it your name, then keep chatting and send this after each message:</p>
+  <div class="codebox">
+    <header>You, in Telegram</header>
+    <pre>/context</pre>
+  </div>
+  <p>When the summary line is no longer zero, ask for your name. It should still know. Open the viewer: there is a divider at the compaction, and the next call is marked <em>compacted</em>. Then ask for something you said only once, in passing. If it is gone, that is the trade showing itself. Add a line to <code>compact.md</code> if it should have been kept. Put the limit back to 50,000 when you are done.</p>
+</section>
+
+<!-- ============ STEP 10 ============ -->
+<section class="step" id="s10">
+  <header><span class="num">10</span><h2>Ship</h2><label class="tick"><input type="checkbox" id="done-s10"> Done</label></header>
   <p>Prove it works, then write it down. This step is yours. Claude Code can check your spelling, but the thinking has to be your own, because you will be asked about it.</p>
 <div class="cards five"><div><span class="k">Prove</span><b>3 passing runs</b><span>The exit test, three times in a row.</span></div><div><span class="k">Show</span><b>A saved trace</b><span>One real run, safe to publish.</span></div><div><span class="k">Explain</span><b>A one-pager</b><span>Built, broke, measured, at bank scale.</span></div><div><span class="k">Decide</span><b>An ADR</b><span>Why core and agents are split.</span></div><div><span class="k">Mark</span><b>Tag v1</b><span>A name on the finished commit.</span></div></div>
 
@@ -1189,7 +1401,7 @@ python -m core.events trace last</pre>
   <ul>
     <li><strong>What I built.</strong> A few sentences and the loop drawn in text.</li>
     <li><strong>What broke.</strong> The real problems you hit, and what fixed each one.</li>
-    <li><strong>What I measured.</strong> From your traces: model calls per message, tokens per message, seconds per message, and how many of the three exit runs passed.</li>
+    <li><strong>What I measured.</strong> From your traces: model calls per message, tokens per message, seconds per message, and how many of the three exit runs passed. From <code>/context</code>: how many tokens the context holds before you type anything, and what share of a five-message session came from the cache.</li>
     <li><strong>What changes at bank scale.</strong> Who approves a new tool? Where does the log live and who may read it? What happens when the model provider is down?</li>
   </ul>
 
@@ -1217,12 +1429,15 @@ git push &amp;&amp; git push --tags</pre>
 agents/ea/agent.py             how the EA answers one message
 agents/ea/tools.py             log_food, log_time, set_goal, review_goals
 agents/ea/prompts/system.md    the EA's instructions
+agents/ea/prompts/compact.md   what a summary must keep
 core/gateway.py                the only door to a model
-core/tools.py                  what a tool is
+core/tools.py                  what a tool is, and ask_user
 core/loop.py                   the agent loop
+core/sessions.py               sessions, what they have sent, compaction
 core/policy.py                 may this tool run?
 core/events.py                 the log, and the trace command
 config.py                      model, paths, limits, allowlist
+viewer/                        read-only dashboard over the log
 tests/                         tests for each module
 docs/phase-1/                  your write-up and a saved trace
 docs/adr/                      decision records
@@ -1239,18 +1454,20 @@ CLAUDE.md                      the rules Claude Code follows</pre>
 <h2>You have got it when</h2>
 <p>You can answer these out loud, without notes. They are the questions an interviewer asks about agents.</p>
 <ul>
-  <li>Draw the loop from memory, including both ways it stops.</li>
+  <li>Draw the loop from memory, including the three ways it stops: an answer, the step cap and a question for you.</li>
   <li>What is the difference between a workflow and an agent? Which is your EA, and why?</li>
   <li>What goes into the model's context on every call? What gets left out?</li>
+  <li>Why does the harness never change a message it has already sent? What does it cost when it does?</li>
+  <li>What does compaction change, and what does it never touch?</li>
   <li>What happens when a tool fails, and why does the error go back to the model?</li>
   <li>Why does code check the model's tool request before running it?</li>
 </ul>
 
 <h2>Check yourself</h2>
-<p>Six questions. Each answer explains itself and links back to the step that covers it.</p>
-<div class="quiz" id="quiz"><fieldset data-right="2"><legend>1. The model asks for <code>log_food</code>. What runs the function?</legend><div class="opts"><button type="button" data-i="0">The model runs it</button><button type="button" data-i="1">OpenRouter runs it</button><button type="button" data-i="2">Your harness runs it, on your Mac</button></div><p class="why" hidden><b>Your harness runs it, on your Mac.</b> The model only writes a request. Your loop looks up the function and calls it. <a href="#s3">Back to Step 3</a></p></fieldset><fieldset data-right="1"><legend>2. You asked "what's my name?" and the bot got it right. Where was your name kept?</legend><div class="opts"><button type="button" data-i="0">Inside the model</button><button type="button" data-i="1">In the events table, and sent again with the new message</button><button type="button" data-i="2">In the macOS Keychain</button></div><p class="why" hidden><b>In the events table, and sent again with the new message.</b> A model keeps nothing between calls. The harness read the earlier turn from the log and sent it again. <a href="#s2">Back to Step 2</a></p></fieldset><fieldset data-right="1"><legend>3. A tool raises an exception halfway through a run. What should the loop do?</legend><div class="opts"><button type="button" data-i="0">Stop the bot so you notice</button><button type="button" data-i="1">Send the error text back to the model as the tool result</button><button type="button" data-i="2">Run the tool again until it works</button></div><p class="why" hidden><b>Send the error text back to the model as the tool result.</b> The model can then retry with better arguments or tell you what went wrong. <a href="#s4">Back to Step 4</a></p></fieldset><fieldset data-right="1"><legend>4. Why is the model's own tool request added to the messages before the result?</legend><div class="opts"><button type="button" data-i="0">So the log is complete</button><button type="button" data-i="1">Because the model has no memory: the next call must show what it asked for</button><button type="button" data-i="2">Because Telegram needs it</button></div><p class="why" hidden><b>Because the model has no memory: the next call must show what it asked for.</b> Each call starts from nothing. Without the request, the result would be an answer to a question the model cannot see. <a href="#s4">Back to Step 4</a></p></fieldset><fieldset data-right="1"><legend>5. The model asks for a tool that exists but is missing from <code>TOOL_ALLOWLIST</code>. What happens?</legend><div class="opts"><button type="button" data-i="0">It runs, because it is registered</button><button type="button" data-i="1">It is refused, the model is told, and a policy_refused row is written</button><button type="button" data-i="2">The bot shuts down</button></div><p class="why" hidden><b>It is refused, the model is told, and a policy_refused row is written.</b> Writing a tool and granting it are two separate acts. Only the allowlist grants. <a href="#s6">Back to Step 6</a></p></fieldset><fieldset data-right="2"><legend>6. Which of these is the model <em>not</em> sent on a call?</legend><div class="opts"><button type="button" data-i="0">The system prompt</button><button type="button" data-i="1">The four tool descriptions</button><button type="button" data-i="2">A meal you logged three weeks ago</button><button type="button" data-i="3">Your last ten turns</button></div><p class="why" hidden><b>A meal you logged three weeks ago.</b> Old rows stay in the tables. The model only learns about them if a tool reads them during the run. <a href="#s5">Back to Step 5</a></p></fieldset><p class="score" id="quiz-score" aria-live="polite">0 of 6 answered</p></div>
+<p>Nine questions. Each answer explains itself and links back to the step that covers it.</p>
+<div class="quiz" id="quiz"><fieldset data-right="2"><legend>1. The model asks for <code>log_food</code>. What runs the function?</legend><div class="opts"><button type="button" data-i="0">The model runs it</button><button type="button" data-i="1">OpenRouter runs it</button><button type="button" data-i="2">Your harness runs it, on your Mac</button></div><p class="why" hidden><b>Your harness runs it, on your Mac.</b> The model only writes a request. Your loop looks up the function and calls it. <a href="#s3">Back to Step 3</a></p></fieldset><fieldset data-right="1"><legend>2. You asked "what's my name?" and the bot got it right. Where was your name kept?</legend><div class="opts"><button type="button" data-i="0">Inside the model</button><button type="button" data-i="1">In the events table, and sent again with the new message</button><button type="button" data-i="2">In the macOS Keychain</button></div><p class="why" hidden><b>In the events table, and sent again with the new message.</b> A model keeps nothing between calls. The harness read the earlier turn from the log and sent it again. <a href="#s2">Back to Step 2</a></p></fieldset><fieldset data-right="1"><legend>3. A tool raises an exception halfway through a run. What should the loop do?</legend><div class="opts"><button type="button" data-i="0">Stop the bot so you notice</button><button type="button" data-i="1">Send the error text back to the model as the tool result</button><button type="button" data-i="2">Run the tool again until it works</button></div><p class="why" hidden><b>Send the error text back to the model as the tool result.</b> The model can then retry with better arguments or tell you what went wrong. <a href="#s4">Back to Step 4</a></p></fieldset><fieldset data-right="1"><legend>4. Why is the model's own tool request added to the messages before the result?</legend><div class="opts"><button type="button" data-i="0">So the log is complete</button><button type="button" data-i="1">Because the model has no memory: the next call must show what it asked for</button><button type="button" data-i="2">Because Telegram needs it</button></div><p class="why" hidden><b>Because the model has no memory: the next call must show what it asked for.</b> Each call starts from nothing. Without the request, the result would be an answer to a question the model cannot see. <a href="#s4">Back to Step 4</a></p></fieldset><fieldset data-right="1"><legend>5. The model asks for a tool that exists but is missing from <code>TOOL_ALLOWLIST</code>. What happens?</legend><div class="opts"><button type="button" data-i="0">It runs, because it is registered</button><button type="button" data-i="1">It is refused, the model is told, and a policy_refused row is written</button><button type="button" data-i="2">The bot shuts down</button></div><p class="why" hidden><b>It is refused, the model is told, and a policy_refused row is written.</b> Writing a tool and granting it are two separate acts. Only the allowlist grants. <a href="#s6">Back to Step 6</a></p></fieldset><fieldset data-right="2"><legend>6. Which of these is the model <em>not</em> sent on a call?</legend><div class="opts"><button type="button" data-i="0">The system prompt</button><button type="button" data-i="1">The four tool descriptions</button><button type="button" data-i="2">A meal you logged three weeks ago</button><button type="button" data-i="3">Earlier messages from this session</button></div><p class="why" hidden><b>A meal you logged three weeks ago.</b> Old rows stay in the tables. The model only learns about them if a tool reads them during the run. <a href="#s5">Back to Step 5</a></p></fieldset><fieldset data-right="1"><legend>7. In the middle of a session you edit <code>system.md</code>. When does the model see the change?</legend><div class="opts"><button type="button" data-i="0">On your next message</button><button type="button" data-i="1">When the next session starts</button><button type="button" data-i="2">Never, until the bot is restarted</button></div><p class="why" hidden><b>When the next session starts.</b> The start text is written once per session and read back from the log on every call. Changing it mid-session would change the first words of the request, and the provider could reuse none of it. <a href="#s2">Back to Step 2</a></p></fieldset><fieldset data-right="1"><legend>8. The model calls <code>ask_user</code> and you reply in Telegram. What is your reply, to the model?</legend><div class="opts"><button type="button" data-i="0">A new user message</button><button type="button" data-i="1">The result of the tool it asked for</button><button type="button" data-i="2">A change to the start text</button></div><p class="why" hidden><b>The result of the tool it asked for.</b> Every request the model makes needs an answer. Yours is the answer to that one, and the loop carries on from there. <a href="#s8">Back to Step 8</a></p></fieldset><fieldset data-right="1"><legend>9. Compaction has just run. What is exactly as it was before?</legend><div class="opts"><button type="button" data-i="0">The conversation the model is sent</button><button type="button" data-i="1">The start text, and everything in the log</button><button type="button" data-i="2">Nothing: the session is rewritten</button></div><p class="why" hidden><b>The start text, and everything in the log.</b> Compaction changes what is sent, never what is stored, and it leaves the start text word for word. <a href="#s9">Back to Step 9</a></p></fieldset><p class="score" id="quiz-score" aria-live="polite">0 of 9 answered</p></div>
 <h2>What you can say after this phase</h2>
-<p>"I built an agent loop from scratch: a tool contract, stop rules, error recovery, a policy check before every action and a full trace of every run. Here is one message turning into three tool calls."</p>
+<p>"I built an agent loop from scratch: a tool contract, stop rules, error recovery, a policy check before every action and a full trace of every run. Here is one message turning into three tool calls. The context is written once per session and only added to, so the provider can reuse it from call to call. A long session is summarised without touching the log."</p>
 
 <h2>Left for later, on purpose</h2>
 <p>Phase 1 leaves these gaps open. Each belongs to a later phase, and knowing they are there is part of the learning.</p>
@@ -1261,7 +1478,9 @@ CLAUDE.md                      the rules Claude Code follows</pre>
     <tr><td>Spend</td><td>The only limit is the one on your OpenRouter key. Nothing in the code stops a runaway bill.</td><td>Phase 3</td></tr>
     <tr><td>Approvals</td><td>Every allowed tool runs without asking you.</td><td>Phase 4</td></tr>
     <tr><td>Local data</td><td>Redaction covers what is sent to the model. <code>ea.db</code> on your Mac holds the raw text.</td><td>Phase 4</td></tr>
-    <tr><td>Memory</td><td>The EA forgets anything older than ten turns unless a tool saved it to a table.</td><td>Phase 5</td></tr>
+    <tr><td>Memory</td><td>A new session knows nothing of the last one unless a tool saved it to a table. The reference design is Hermes Agent's, built in-house: a small notes file with a hard size cap, loaded into the start text, and a search tool over the event log.</td><td>Phase 5</td></tr>
+    <tr><td>Cache and limits</td><td>Cache hits are watched, not managed, and the compaction limit is a guess. Nothing has measured what either is worth.</td><td>Phase 3</td></tr>
+    <tr><td>Running unattended</td><td>Every run starts from Telegram. Nothing can run the EA with nobody there, which evals need.</td><td>Phase 2</td></tr>
   </tbody>
 </table></div>
 
@@ -1323,10 +1542,12 @@ CLAUDE.md                      the rules Claude Code follows</pre>
   document.querySelectorAll(".step .tick input").forEach(function (box) {
     var step = box.closest(".step");
     if (!step || !step.id) return;
-    box.checked = !!saved[step.id];
+    // data-tick gives a rewritten step a fresh tick, so it starts unticked again.
+    var key = step.dataset.tick || step.id;
+    box.checked = !!saved[key];
     paint(step.id, box.checked);
     box.addEventListener("change", function () {
-      saved[step.id] = box.checked;
+      saved[key] = box.checked;
       paint(step.id, box.checked);
       try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* not saved; fine */ }
     });
@@ -1342,7 +1563,7 @@ CLAUDE.md                      the rules Claude Code follows</pre>
   var base = list.innerHTML;
   var steps = [
     { hot: ["lp-msg"], calls: 0,
-      cap: "The harness has built the list below: the instructions, your recent history and the new message. The four tool descriptions go along with every call." },
+      cap: "The harness has built the list below: the instructions, this session so far and the new message. The four tool descriptions go along with every call." },
     { hot: ["lp-model", "lp-ask"], calls: 1,
       cap: "Model call 1. The model reads the whole list and decides it needs two tools. It answers with requests, not with text.",
       add: [["assistant", "wants <code>log_food(\"dal and rice\", \"lunch\")</code> and <code>log_time(120, \"ai-learning\")</code>"]] },

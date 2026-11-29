@@ -1,36 +1,36 @@
+import time
+from datetime import datetime
 from pathlib import Path
 
-from config import HISTORY_TURNS
-from core.events import log, recent
+from config import MODEL
+from core.events import log
 from core.gateway import ask
+from core.sessions import current, turns
 
 PROMPT_PATH = Path(__file__).resolve().parent / "prompts" / "system.md"
 DOMAIN = "ea"
+NAME = "ea"
 
 
-def history(turns=HISTORY_TURNS):
-    """The last `turns` exchanges as user/assistant messages, oldest first.
-
-    A turn is one message plus the reply that points back at it. A message
-    that never got a reply (for example, the model call failed) is skipped.
-    """
-    # Fetch extra rows so that unanswered messages don't eat into the cap.
-    events = recent(DOMAIN, ("message", "reply"), limit=turns * 4)
-    messages = {e["id"]: e for e in events if e["kind"] == "message"}
-    pairs = [(messages[e["parent_id"]], e) for e in events
-             if e["kind"] == "reply" and e["parent_id"] in messages]
-    out = []
-    for msg, reply in pairs[-turns:]:
-        out.append({"role": "user", "content": msg["payload"]["text"]})
-        out.append({"role": "assistant", "content": reply["payload"]["text"]})
-    return out
+def start_text(now):
+    """The text every request in a session begins with. Built once per session."""
+    day = datetime.fromtimestamp(now).strftime("%A %Y-%m-%d")
+    return (PROMPT_PATH.read_text().strip() + "\n"
+            + f"You are {NAME}, running on {MODEL}. This session started on {day}.")
 
 
-def respond(text):
-    system = PROMPT_PATH.read_text().strip()
-    past = history()
+def respond(text, now=None):
+    now = time.time() if now is None else now
+    start = current(DOMAIN, now, start_text)   # before logging, so this message is not "newest"
+    past = turns(DOMAIN, start["id"])
     mid = log("message", {"text": text}, domain=DOMAIN)
-    reply = ask([{"role": "system", "content": system}, *past,
+    reply = ask([{"role": "system", "content": start["payload"]["text"]}, *past,
                  {"role": "user", "content": text}], parent_id=mid)
     log("reply", {"text": reply}, domain=DOMAIN, parent_id=mid)
     return reply
+
+
+def new_session(now=None):
+    now = time.time() if now is None else now
+    current(DOMAIN, now, start_text, new=True)
+    return "New session started. Earlier messages are forgotten."

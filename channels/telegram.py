@@ -1,5 +1,5 @@
 import os, time, httpx, keyring
-from agents.ea.agent import respond
+from agents.ea.agent import new_session, respond
 from config import ALLOWED_ID_PATH
 from core.events import log
 
@@ -28,6 +28,9 @@ def handle(update):
         log("dropped", {"reason": "not allowed", "uid": uid,
                         "name": msg["from"].get("first_name"),
                         "text": msg["text"]})   # silent: no reply
+        return
+    if msg["text"].strip() == "/new":
+        send(msg["chat"]["id"], new_session())   # never reaches the model
         return
     reply = respond(msg["text"])
     send(msg["chat"]["id"], reply)
