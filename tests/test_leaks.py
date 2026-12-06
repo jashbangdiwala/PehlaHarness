@@ -5,3 +5,7 @@ def test_card_is_redacted():
 
 def test_key_is_redacted():
     assert "sk-abcdefghijklmnop1234" not in redact("my key sk-abcdefghijklmnop1234")
+
+def test_card_keeps_the_space_after_it():
+    assert redact("4111 1111 1111 1111 and") == "[CARD] and"
+    assert redact("4111-1111-1111-1111, ok") == "[CARD], ok"

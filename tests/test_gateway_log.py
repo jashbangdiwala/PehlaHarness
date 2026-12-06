@@ -69,7 +69,9 @@ def test_request_is_logged_before_the_call_and_redacted(temp_db, monkeypatch):
 
 def test_response_keeps_raw_message_and_points_at_its_request(temp_db, monkeypatch):
     monkeypatch.setattr(gateway.httpx, "post", lambda url, **kw: FakeResponse(REPLY))
-    assert gateway.ask([{"role": "user", "content": "hello"}], parent_id=7) == "hi Jash"
+    message = gateway.ask([{"role": "user", "content": "hello"}], parent_id=7)
+    assert message["content"] == "hi Jash"
+    assert message["reasoning"] == "user greeted me"
 
     req, call = rows(temp_db)
     assert call["kind"] == "model_call"
@@ -101,3 +103,71 @@ def test_key_is_never_written_to_the_log(temp_db, monkeypatch):
 
     dump = " ".join(p for (p,) in temp_db.execute("SELECT payload FROM events"))
     assert KEY not in dump
+
+
+TOOL_CALL = {"id": "call_1", "type": "function",
+             "function": {"name": "get_time", "arguments": "{}"}}
+TOOL_REPLY = {
+    "provider": "DeepInfra",
+    "choices": [{"finish_reason": "tool_calls",
+                 "message": {"role": "assistant", "content": None,
+                             "tool_calls": [TOOL_CALL]}}],
+    "usage": {"prompt_tokens": 40, "completion_tokens": 9},
+}
+GET_TIME = [{"type": "function", "function": {
+    "name": "get_time", "description": "The current time",
+    "parameters": {"type": "object", "properties": {}}}}]
+
+
+def capture(monkeypatch, reply):
+    seen = {}
+
+    def fake_post(url, **kw):
+        seen["body"] = kw["json"]
+        return FakeResponse(reply)
+
+    monkeypatch.setattr(gateway.httpx, "post", fake_post)
+    return seen
+
+
+def test_ask_returns_tool_calls_and_logs_how_many(temp_db, monkeypatch):
+    capture(monkeypatch, TOOL_REPLY)
+    message = gateway.ask([{"role": "user", "content": "what time is it?"}], tools=GET_TIME)
+    assert message["content"] is None
+    assert message["tool_calls"] == [TOOL_CALL]
+    call = rows(temp_db)[-1]
+    assert call["kind"] == "model_call"
+    assert call["payload"]["tool_calls"] == 1
+
+
+def test_tools_are_sent_and_only_tool_capable_providers_are_used(temp_db, monkeypatch):
+    seen = capture(monkeypatch, TOOL_REPLY)
+    gateway.ask([{"role": "user", "content": "what time is it?"}], tools=GET_TIME)
+    assert seen["body"]["tools"] == GET_TIME
+    assert seen["body"]["provider"]["require_parameters"] is True
+
+
+def test_no_tools_key_when_no_tools_are_given(temp_db, monkeypatch):
+    seen = capture(monkeypatch, REPLY)
+    gateway.ask([{"role": "user", "content": "hello"}])
+    assert "tools" not in seen["body"]
+    assert rows(temp_db)[-1]["payload"]["tool_calls"] == 0
+
+
+def test_messages_keep_every_field_and_tool_results_are_redacted(temp_db, monkeypatch):
+    seen = capture(monkeypatch, REPLY)
+    details = [{"type": "reasoning.encrypted", "data": "opaque"}]
+    messages = [
+        {"role": "user", "content": "what did I pay with?"},
+        {"role": "assistant", "content": None, "tool_calls": [TOOL_CALL],
+         "reasoning_details": details},
+        {"role": "tool", "tool_call_id": "call_1",
+         "content": "card 4111 1111 1111 1111 on file"},
+    ]
+    gateway.ask(messages, tools=GET_TIME)
+    sent = seen["body"]["messages"]
+    assert sent[1] == {"role": "assistant", "content": None,
+                       "tool_calls": [TOOL_CALL], "reasoning_details": details}
+    assert sent[2] == {"role": "tool", "tool_call_id": "call_1",
+                       "content": "card [CARD] on file"}
+    assert messages[2]["content"] == "card 4111 1111 1111 1111 on file"   # caller's list untouched

@@ -25,7 +25,7 @@ def respond(text, now=None):
     past = turns(DOMAIN, start["id"])
     mid = log("message", {"text": text}, domain=DOMAIN)
     reply = ask([{"role": "system", "content": start["payload"]["text"]}, *past,
-                 {"role": "user", "content": text}], parent_id=mid)
+                 {"role": "user", "content": text}], parent_id=mid)["content"]
     log("reply", {"text": reply}, domain=DOMAIN, parent_id=mid)
     return reply
 

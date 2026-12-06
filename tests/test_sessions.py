@@ -35,7 +35,7 @@ def sent(monkeypatch):
 
     def fake_ask(messages, parent_id=None):
         calls.append(messages)
-        return f"reply {len(calls)}"
+        return {"role": "assistant", "content": f"reply {len(calls)}"}
 
     monkeypatch.setattr(agent, "ask", fake_ask)
     return calls
